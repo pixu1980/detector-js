@@ -39,6 +39,7 @@
   "license": "MIT",
   "scripts": {
     "readme": "node scripts/build-readme.mjs",
+    "governance": "echo 'Governance docs: docs/governance.md CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md adr/'",
     "lint": "eslint packages test browser scripts examples playwright.config.mjs index.d.ts",
     "test": "node scripts/test.mjs",
     "prebuild": "rm -rf dist packages/*/dist",
@@ -63,6 +64,10 @@
     "url": "https://github.com/pixu1980/detector-js/issues"
   },
   "homepage": "https://github.com/pixu1980/detector-js#readme",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/pixu1980"
+  },
   "documentation": "https://detector.js.org/docs/getting-started.html",
   "todo": "https://github.com/pixu1980/detector-js#todo",
   "files": [
@@ -79,16 +84,16 @@
     "@detector-js/software": "workspace:*"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.62.1",
-    "esbuild": "^0.28.2",
-    "eslint": "^7.21.0",
-    "eslint-config-airbnb": "^18.2.1",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-jsx-a11y": "^6.4.1",
-    "eslint-plugin-react": "^7.22.0",
-    "marked": "^18.0.11",
-    "typescript": "^7.0.2"
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.62.1",
+    "esbuild": "0.28.2",
+    "eslint": "7.21.0",
+    "eslint-config-airbnb": "18.2.1",
+    "eslint-plugin-import": "2.22.1",
+    "eslint-plugin-jsx-a11y": "6.4.1",
+    "eslint-plugin-react": "7.22.0",
+    "marked": "18.0.11",
+    "typescript": "7.0.2"
   },
   "types": "./index.d.ts",
   "exports": {
