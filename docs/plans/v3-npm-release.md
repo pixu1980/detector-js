@@ -1,0 +1,184 @@
+# Plan: detector-js 3.0.0 npm release + post-3.0 backlog (vanillaJS)
+
+- **Date**: 2026-10-20
+- **Goal**: publish the vanillaJS monorepo as **detector-js@3.0.0** and synced **@detector-js/\*@3.0.0** on npm, then continue with the verified post-3.0 backlog
+- **Baseline verified**: `main` at `2.0.11`, npm latest `detector-js@2.0.11`, scoped packages on npm still `0.0.x`
+- **Source of truth**: this file only. Prior `docs/audits/*`, `docs/reviews/*`, and `docs/plans/oss.md` were removed after code verification. Product items below supersede the checklist framing in `docs/roadmap.md` for execution tracking.
+
+Every checkbox was checked against the repo (or against `npm view` / `pnpm pack --dry-run`). Do not invent work; mark `[x]` only when the code or registry proves it.
+
+**Phases**
+
+| Phase | When | Sections |
+| --- | --- | --- |
+| A - Ship 3.0.0 | Blocks npm major | 1, 2, 3, 5 |
+| B - After 3.0.0 is on npm | Must not delay publish | 4 |
+
+---
+
+## 0. Already done (do not re-implement)
+
+Verified on `main` / in tree:
+
+- [x] VanillaJS monorepo: `packages/{core,feature,software,hardware,detector}` are ES6 `.js` sources (no TypeScript implementation)
+- [x] Zero external runtime dependencies; internal deps use workspaces
+- [x] Build toolchain: esbuild (`scripts/build.mjs`), marked docs, JSDoc → `.d.ts` (`scripts/build-dts.mjs`)
+- [x] Breaking v3 behaviors documented in `docs/migration.md` (named exports, `cssFlags` default `false`, `upgrade()`, detection fixes)
+- [x] Full MDN Web API catalog in `Feature` (`scripts/update-webapis.mjs`; ~1021 interface flags)
+- [x] Apple Silicon / Client Hints OS upgrade path in source
+- [x] Release tooling: `pnpm release` / `--dry-run` / `--skip-publish` (`scripts/release.mjs`)
+- [x] ADR folder with 001–003; governance, funding, releases, CONTRIBUTING, CoC, SECURITY
+- [x] OSS plan F1–F5 from the deleted plan (governance links, contribution pipeline, CLA/DCO explicit non-requirement, funding transparency, release cadence docs)
+- [x] `pnpm release --dry-run` currently computes **next = 3.0.0** from `2.0.11` + breaking commits on `v2.0.11..HEAD`
+
+---
+
+## 1. Blockers before `pnpm release` (must fix) — Phase A
+
+### 1.1 Orphan `v3.0.0` tag (never published to npm)
+
+Evidence:
+
+- Local + `origin` tag `v3.0.0` → commit `5950eca` (`chore(release): 3.0.0`)
+- That commit is **not** an ancestor of `HEAD` (`git merge-base --is-ancestor v3.0.0 HEAD` fails)
+- Working tree / `package.json` were reset to baseline **2.0.11** after that tag
+- `npm view detector-js version` → **2.0.11** (3.0.0 never landed on the registry)
+- `git describe --abbrev=0 --tags` on `HEAD` → `v2.0.11`, so release math is fine, but `git tag v3.0.0` will collide
+
+- [ ] **1.1.1** Confirm 3.0.0 is absent from npm (`npm view detector-js versions`)
+- [ ] **1.1.2** Delete orphan tag locally and on origin: `git tag -d v3.0.0` then `git push origin :refs/tags/v3.0.0`
+- [ ] **1.1.3** If a GitHub Release exists for that tag, delete it so the real 3.0.0 can be announced later
+
+### 1.2 Type declarations missing from published tarballs
+
+Evidence from `pnpm pack --dry-run` / `pnpm -r pack --dry-run`:
+
+- Root `files: ["dist"]` and `types: "./index.d.ts"` → tarball has **no** `index.d.ts`
+- Each `@detector-js/*` has `files: ["dist"]` and `types` / `exports.types` pointing at `./lib/*.d.ts` → tarball has **no** `lib/` and **no** `.d.ts`
+
+- [ ] **1.2.1** Ship types with the package. Prefer one of:
+  - expand `files` to include `index.d.ts` (root) and `lib/**/*.d.ts` (scoped), **or**
+  - emit `.d.ts` into `dist/` and point `types` / `exports.types` there
+- [ ] **1.2.2** Re-run pack dry-run and confirm `.d.ts` appear in every tarball
+- [ ] **1.2.3** Keep `pnpm types:check` green after the packaging change
+
+### 1.3 Publish graph: root CJS/ESM + `workspace:*`
+
+Evidence:
+
+- Root `dist/detector.js` / `dist/detector.mjs` leave `@detector-js/*` as **externals** (by design in `scripts/build.mjs`)
+- Root and several packages declare `"workspace:*"` deps
+- Browser IIFE bundles are self-contained (OK for CDN / `<script>`)
+- Scoped packages on npm are still **0.0.x** from the old TS era
+
+- [ ] **1.3.1** On publish, ensure pnpm rewrites `workspace:*` → concrete `3.0.0` (verify with packed `package.json` or a dry publish)
+- [ ] **1.3.2** Publish order: all `@detector-js/*` first, then root `detector-js` (already the order in `scripts/release.mjs`)
+- [ ] **1.3.3** Smoke-install from a temp dir: `npm i detector-js@3.0.0` and `npm i @detector-js/detector@3.0.0` and run a require/import of `Detector`
+- [ ] **1.3.4** (Optional hardening) document that Node/bundler consumers of the root package need the scoped packages as transitive deps; CDN users use `detector.browser*.min.js` only
+
+### 1.4 CI / Pages vs default branch `main`
+
+Evidence:
+
+- `.github/workflows/ci.yml` and `pages.yml` trigger on `vanilla` / `master` only
+- `origin/HEAD` → **main**; CONTRIBUTING still says merge target `vanilla`
+
+- [ ] **1.4.1** Add `main` to CI and Pages `on.push.branches` (keep `vanilla`/`master` if still used)
+- [ ] **1.4.2** Align CONTRIBUTING / docs/releases merge-target wording with the real default branch
+- [ ] **1.4.3** Confirm a green CI run on the release commit (lint, build, types, size, coverage, test, `pnpm audit --prod`, pack dry-run)
+
+### 1.5 Install / approve-builds friction
+
+Evidence:
+
+- `pnpm-workspace.yaml` allows builds for esbuild / playwright only
+- Recent install warned `ERR_PNPM_IGNORED_BUILDS` for `core-js-pure` (transitive)
+
+- [ ] **1.5.1** Ensure clean `pnpm install` on a fresh clone (approve or avoid needing ignored build scripts for release)
+- [ ] **1.5.2** Document the approve-builds expectation in CONTRIBUTING if it remains required for esbuild/playwright
+
+---
+
+## 2. Release cut (execute once blockers are green) — Phase A
+
+- [ ] **2.1** Working tree clean except intentional release edits; on `main` (or agreed release branch)
+- [ ] **2.2** `pnpm release --dry-run` → expect `major → 3.0.0`, range from `v2.0.11`
+- [ ] **2.3** `pnpm release` (or `--skip-publish` then manual publish after checks)
+  - bumps root + `packages/*/package.json` to `3.0.0`
+  - prepends `CHANGELOG.md` Version 3.0.0
+  - rebuilds `dist/`, README, docs HTML, SRI snippets
+  - commit + tag `v3.0.0`
+  - `pnpm -r publish` then `pnpm publish`
+- [ ] **2.4** `git push && git push --tags`
+- [ ] **2.5** Verify registry: `npm view detector-js version` → `3.0.0`; same for all five `@detector-js/*`
+- [ ] **2.6** GitHub Release for `v3.0.0` (notes from CHANGELOG); watchers notified per `docs/releases.md`
+- [ ] **2.7** Pages deploy for the docs site (workflow on `main` after 1.4)
+
+---
+
+## 3. Docs / consumer readiness (same release window) — Phase A
+
+- [ ] **3.1** README / examples / SECURITY pin lines show **3.0.0** (release script + `pnpm readme` should cover most of this)
+- [ ] **3.2** `docs/migration.md` checklist remains the consumer guide; regenerate HTML via `pnpm build` / `build-docs`
+- [ ] **3.3** Close the version story: docs that still advertise baseline `2.0.11` as "current" after publish must say 3.x
+- [ ] **3.4** Finish thin OSS leftovers only if still missing after publish prep (not invent new process docs):
+  - [ ] Escalation path: one short section in `GOVERNANCE.md` or `CONTRIBUTING.md` (maintainer vs donor; how to escalate) — today funding independence is in `docs/funding.md`, roles in `GOVERNANCE.md`, but no explicit escalation heading
+  - [ ] ADR process pointer already in `GOVERNANCE.md`; keep using `docs/adr/` for future breaking changes
+
+---
+
+## 4. Post-3.0 backlog (was "out of scope for 3.0.0") — Phase B
+
+Do **not** start these until Phase A definition of done (§5) is met. Evidence for each item comes from `docs/roadmap.md` and current source; none of these block the npm major.
+
+### 4.1 P1 - Detection coverage
+
+- [ ] **4.1.1 More platforms / browsers / OSs** — expand UA tables in `packages/software/lib/{browser,engine,os}.js`; verify against MDN BCD before merge (`CONTRIBUTING.md` → Adding a new detection); add smoke/unit rows
+- [ ] **4.1.2 GPU / vendor parsing** — normalize identities: Apple M-series (M1…M5, Pro/Max/Ultra), NVIDIA GeForce, AMD Radeon, Intel Iris/Arc; expose structured `gpu.family` / `gpu.generation` in addition to raw WebGL strings (today `packages/hardware/lib/gpu.js` only sets vendor/model/renderer from `WEBGL_debug_renderer_info`)
+
+### 4.2 P1 - Types hardening (beyond shipping .d.ts in the tarball)
+
+§1.2 only requires **shipping** what `build-dts` already emits. After 3.0.0:
+
+- [ ] **4.2.1** Richer JSDoc: `@typedef`, generics, `@memberof` mapping in `scripts/build-dts.mjs`
+- [ ] **4.2.2** Keep `pnpm types:check` green as public API grows
+- [ ] **4.2.3** Align generated root `index.d.ts` with named-export consumer usage in `test-types/usage.ts`
+
+### 4.3 P2 - Maintenance and hardening
+
+- [ ] **4.3.1** Bugfixes and compat as reported
+- [ ] **4.3.2** Raise line coverage above current ~89% threshold path (`pnpm test:coverage`)
+- [ ] **4.3.3** Keep size budget green (`pnpm check:size` in CI)
+
+### 4.4 Backlog / ideas
+
+- [ ] **4.4.1 True ES5 bundle** — esbuild cannot transpile classes/const/default-args to ES5; only a Babel legacy pass would work; weigh size vs IE11-era value; open an issue before implementing
+- [ ] **4.4.2 jsdoc HTML docs** — committed `docs/*.html` from old jsdoc era are partly superseded by marked pages; regenerate with modern tooling **or** retire stale HTML in favor of marked static pages
+- [ ] **4.4.3 Browser-support matrix** — formalize per-flag support table (MDN-driven JSON) linked from `docs/browser-support.md`
+- [ ] **4.4.4 Benchmarks** — startup/perf micro-benchmark (esbuild metafile + CI chart)
+- [ ] **4.4.5 CSP guide** — document `connect-src` / `script-src` recommendations when embedding the bundle (library makes zero network calls by design; see `PRIVACY.md`)
+
+### 4.5 Non-goals (never)
+
+- No runtime dependencies (external network / storage / telemetry = rejected)
+- No server-side components; no data collection (`PRIVACY.md`)
+
+---
+
+## 5. Definition of done
+
+### Phase A (3.0.0 shipped)
+
+All of the following must be true:
+
+1. `npm view detector-js version` and `npm view @detector-js/{core,detector,feature,hardware,software} version` all return `3.0.0`
+2. Fresh install can `import { Detector } from 'detector-js'` and resolve types
+3. CDN / browser path works with `dist/detector.browser.min.js` (or jsDelivr/unpkg pin) without Node
+4. Tag `v3.0.0` points at the commit that matches the published tarball
+5. CI green on `main` for that commit
+6. Sections **1–2** checkboxes are all `[x]` (section **3** as needed for consumer-facing accuracy)
+
+### Phase B (post-3.0)
+
+- Sections **4.1–4.3** progress as prioritized minors/patches after 3.0.0
+- Sections **4.4** remain optional; **4.5** stays forever rejected

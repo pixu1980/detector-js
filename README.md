@@ -75,6 +75,7 @@ Check out the [Latest Documentation](https://detector.js.org/docs/getting-starte
 
 - [Getting started](docs/getting-started.md)
 - [API reference](docs/api.md)
+- [Releases (cadence & announcements)](docs/releases.md)
 - [Toolchain (esbuild)](docs/toolchain.md)
 - [Browser support](docs/browser-support.md)
 - [Examples](examples/)

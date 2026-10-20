@@ -3,7 +3,7 @@
 - **Date**: 2026-08-26
 - **Status**: accepted
 - **Tags**: frontend, documentation, accessibility, git-hygiene, css
-- **Author**: pix-galaxy-mcp
+- **Author**: Emiliano Pisu <pisuemiliano.1980@gmail.com>
 
 ## Context
 

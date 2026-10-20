@@ -59,6 +59,29 @@ pnpm exec playwright install chromium   # once, for e2e
 2. Keep PRs small; one logical change each.
 3. PR checklist: lint ✅, unit ✅, e2e ✅, privacy review ✅, changelog entry (if user-facing), ADR for breaking changes.
 
+## Issue to merge pipeline
+
+```mermaid
+flowchart TD
+    A[Open issue] --> B{Label issue}
+    B -->|good first issue| C[Pick up & work]
+    B -->|bug report| D[Triage: verify, reproduce]
+    D --> E[Fix & test]
+    E -->|pending maintainer review| F[Open PR]
+    F --> G[CI passes: lint + test + privacy]
+    G --> H[Maintainer review & approve]
+    H --> I[Merge to vanilla]
+    I --> J[Release notes & changelog]
+```
+
+- Issues are labeled on arrival (bug, enhancement, good first issue)
+- Good first issues are prioritized for new contributors
+- Bug reports go through triage → fix → test → PR pipeline
+- All PRs must pass CI (lint, unit, smoke, e2e, privacy contract)
+- Merge target is `vanilla` branch; release notes updated automatically
+
+See [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repository/managing-settings-for-your-repository/enabling-labels-for-your-repository) for label management.
+
 ## Commit style
 Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `build:`, with `!` for breaking).
 
@@ -67,3 +90,5 @@ See [GOVERNANCE.md](GOVERNANCE.md): semantic versioning, tagged release, `dist/`
 
 ## License
 By contributing you agree your contributions are licensed under the MIT License (see [LICENSE](LICENSE)).
+
+No Contributor License Agreement (CLA) and no Developer Certificate of Origin (DCO) sign-off is required. Inbound contributions are accepted under the same MIT terms (inbound = outbound); no bot or CI check enforces signatures.
