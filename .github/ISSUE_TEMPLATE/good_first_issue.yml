@@ -1,0 +1,35 @@
+name: Good first issue
+description: Small, self-contained changes to get started with contributing
+labels: [good first issue, help wanted]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: A short, clear title for your issue
+      placeholder: e.g. Add detection for IE11 edge cases
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What does this change do? Why is it needed?
+      placeholder: e.g. Add a new detector for IE11 that checks...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DetectorJS version
+      placeholder: e.g. 2.0.11
+      description: Version affected or targeted
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Check all that apply
+      options:
+        - label: It can be implemented with zero runtime dependencies
+        - label: It requires no network requests, storage or telemetry (PRIVACY.md)
+        - label: It is old-platform friendly (es2016+)
