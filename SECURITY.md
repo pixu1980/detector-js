@@ -42,4 +42,8 @@ The main "input" is the User-Agent string (parsed with RegExp only). UA strings 
 - Follow the [PRIVACY.md](PRIVACY.md) checklist before collecting these attributes about end users.
 
 ## Dependency & supply-chain
-Zero runtime dependencies. Dev toolchain (esbuild, eslint, test/playwright) is pinned by `pnpm-lock.yaml`; we run pnpm's supply-chain checks in CI.
+Zero runtime dependencies. Every dev dependency is pinned to an exact version in `package.json`
+and resolved in the committed `pnpm-lock.yaml`; CI installs with `pnpm install --frozen-lockfile`,
+so a pull request cannot silently change the resolution. Build scripts of dependencies are
+authorised one by one in `pnpm-workspace.yaml` (`allowBuilds`), and pnpm's supply-chain checks
+run in CI.
