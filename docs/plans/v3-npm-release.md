@@ -104,6 +104,20 @@ Evidence:
 
 ---
 
+### 1.6 Reproducible installs / supply chain (found in the 2026-11-27 re-check)
+
+Evidence:
+
+- `pnpm-lock.yaml` was listed in `.gitignore` and untracked, so a clone resolved dependency versions from scratch (observed on a copy of the tree: `@playwright/test` 1.62.1 vs 1.65.1 available, etc.)
+- `SECURITY.md` claimed the dev toolchain was "pinned by `pnpm-lock.yaml`", which was false
+- CI ran pnpm 9 with `pnpm install --frozen-lockfile=false`, while the workspace config uses pnpm 12 settings (`allowBuilds`)
+
+- [x] **1.6.1** Stop ignoring the lockfile and commit it - done 2026-11-27: removed from `.gitignore`, `pnpm-lock.yaml` committed (99 KB, `lockfileVersion: '9.0'`)
+- [x] **1.6.2** Align CI with the lockfile - done 2026-11-27: `ci.yml`, `pages.yml`, `publish.yml` pin `pnpm` 12 and run `pnpm install --frozen-lockfile`; verified on a clean copy of the tree (install exit 0, 291 packages, zero `ERR_PNPM_IGNORED_BUILDS`)
+- [x] **1.6.3** Correct the supply-chain claim in `SECURITY.md` - done 2026-11-27: exact manifest versions + committed lockfile + frozen CI installs + per-dependency build-script authorisation; `CONTRIBUTING.md` states that pnpm 12 writes the lockfile and that dependency changes commit the updated lockfile
+
+---
+
 ## 2. Release cut (execute once blockers are green) — Phase A
 
 - [ ] **2.1** Working tree clean except intentional release edits; on `main` (or agreed release branch)
