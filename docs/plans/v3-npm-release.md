@@ -127,7 +127,7 @@ Evidence:
 - [ ] **3.2** `docs/migration.md` checklist remains the consumer guide; regenerate HTML via `pnpm build` / `build-docs`
 - [ ] **3.3** Close the version story: docs that still advertise baseline `2.0.11` as "current" after publish must say 3.x
 - [ ] **3.4** Finish thin OSS leftovers only if still missing after publish prep (not invent new process docs):
-  - [ ] Escalation path: one short section in `GOVERNANCE.md` or `CONTRIBUTING.md` (maintainer vs donor; how to escalate) — today funding independence is in `docs/funding.md`, roles in `GOVERNANCE.md`, but no explicit escalation heading
+  - [x] Escalation path: one short section in `GOVERNANCE.md` or `CONTRIBUTING.md` (maintainer vs donor; how to escalate) — today funding independence is in `docs/funding.md`, roles in `GOVERNANCE.md`, but no explicit escalation heading - done 2026-11-27: `GOVERNANCE.md` gains an `## Escalation` table covering technical disagreement (veto/override + owner tie-break), conduct, security and donor/funding disputes, each pointing at the existing doc; states that no payer or committee sits above the maintainer. `GOVERNANCE.html` regenerated; no em dash added
   - [ ] ADR process pointer already in `GOVERNANCE.md`; keep using `docs/adr/` for future breaking changes
 
 ---
