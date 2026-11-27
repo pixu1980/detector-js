@@ -82,12 +82,14 @@ Evidence:
 
 Evidence:
 
-- `.github/workflows/ci.yml` and `pages.yml` trigger on `vanilla` / `master` only
-- `origin/HEAD` → **main**; CONTRIBUTING still says merge target `vanilla`
+- `.github/workflows/ci.yml` and `pages.yml` used to trigger on `vanilla` / `master` only
+- `origin/HEAD` -> **main**; `git ls-remote --heads origin` lists **only** `refs/heads/main`, so `vanilla` / `master` are gone from the remote
+- CONTRIBUTING used to name `vanilla` as the merge target
 
-- [ ] **1.4.1** Add `main` to CI and Pages `on.push.branches` (keep `vanilla`/`master` if still used)
-- [ ] **1.4.2** Align CONTRIBUTING / docs/releases merge-target wording with the real default branch
+- [x] **1.4.1** Add `main` to CI and Pages `on.push.branches` (keep `vanilla`/`master` if still used) - done 2026-11-27: both workflows now `branches: [main]`; `vanilla`/`master` dropped because the remote has neither
+- [x] **1.4.2** Align CONTRIBUTING / docs/releases merge-target wording with the real default branch - done 2026-11-27: `CONTRIBUTING.md` (branch step, mermaid `Merge to main`, merge-target bullet) and `docs/releases.md` (cadence paragraph); the stale `v3.0.0` mention in the releases history is removed (never published, tag deleted), and the static pages were regenerated
 - [ ] **1.4.3** Confirm a green CI run on the release commit (lint, build, types, size, coverage, test, `pnpm audit --prod`, pack dry-run)
+  - local equivalents 2026-11-27: `pnpm lint`, `pnpm build`, `pnpm types:check`, `pnpm check:size`, `pnpm test:coverage` (88.73% lines, threshold 65%), per-package + shared unit tests, `pnpm audit --prod`, `pnpm pack --dry-run` and `pnpm -r pack --dry-run` all pass; e2e chromium 24/24 pass, e2e webkit blocked locally by a missing browser build (`webkit-2336`) - still open until GitHub Actions runs on `main` after a push
 
 ### 1.5 Install / approve-builds friction
 
