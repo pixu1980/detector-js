@@ -33,5 +33,21 @@ All maintainers and contributors are bound by [CODE_OF_CONDUCT.md](CODE_OF_CONDU
 ## Funding
 This project is maintained on a best-effort basis. Sponsoring/funding can be discussed with the owner.
 
+## Escalation
+
+Every path below is best-effort and single-maintainer: escalation means contacting the
+next level directly, not waiting for a reply that will not come.
+
+| Situation | First step | If unresolved |
+| --- | --- | --- |
+| Technical disagreement on a PR or ADR | comment on the PR/issue with the technical or privacy reason | the veto/override rule under **Decision-making** above; with no second maintainer available, the owner makes the call and records the reason in the issue or ADR |
+| Conduct violation | report per [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) to the maintainers listed in `package.json` | the owner acts on reports that involve another maintainer |
+| Security vulnerability | use the private channels in [SECURITY.md](SECURITY.md) (GitHub Security Advisories or email) | the owner owns disclosure and the release that fixes it |
+| Donor or funding dispute (use of funds, sponsorship terms) | email the owner (`package.json` `author`) | there is nothing further up: donors hold no vote, veto or priority queue, see [docs/funding.md](docs/funding.md) |
+
+No escalation path leads to a corporate payer, a foundation or a steering committee,
+because none exists. A sponsor cannot upgrade a request by paying: funding never buys a
+review slot or a decision.
+
 ## Amending this document
 Changes to governance are proposed as PRs touching this file, require a majority of maintainers, and are recorded in the changelog.
