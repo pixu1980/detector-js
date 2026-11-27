@@ -95,11 +95,12 @@ Evidence:
 
 Evidence:
 
-- `pnpm-workspace.yaml` allows builds for esbuild / playwright only
-- Recent install warned `ERR_PNPM_IGNORED_BUILDS` for `core-js-pure` (transitive)
+- `pnpm-workspace.yaml` allow-lists builds for esbuild / playwright only
+- Every `pnpm <script>` used to fail the pre-run install with `ERR_PNPM_IGNORED_BUILDS: core-js-pure@3.51.0` (transitive: `aria-query` -> `@babel/runtime-corejs3` -> `core-js-pure`)
+- `core-js-pure@3.51.0` has a single `postinstall` that only prints a donation notice, wrapped in `try/catch`
 
-- [ ] **1.5.1** Ensure clean `pnpm install` on a fresh clone (approve or avoid needing ignored build scripts for release)
-- [ ] **1.5.2** Document the approve-builds expectation in CONTRIBUTING if it remains required for esbuild/playwright
+- [x] **1.5.1** Ensure clean `pnpm install` on a fresh clone (approve or avoid needing ignored build scripts for release) - fixed 2026-11-27 in pnpm 12 syntax: `allowBuilds: { ..., 'core-js-pure': false }` (an explicit deny). Verified on a copy of the tree with no `pnpm-lock.yaml` (the lockfile is gitignored): `pnpm install` exit 0 with zero `ERR_PNPM_IGNORED_BUILDS` / approve-builds output, `esbuild` resolved its binary, `pnpm build` and `build-dts` then succeeded in that copy. In-place installs are silent too
+- [x] **1.5.2** Document the approve-builds expectation in CONTRIBUTING if it remains required for esbuild/playwright - done 2026-11-27: new `## Install` section in `CONTRIBUTING.md` states that no `pnpm approve-builds` step is needed, which scripts are trusted, and that a new dependency needing a build script must be declared in `pnpm-workspace.yaml` in the same PR
 
 ---
 
