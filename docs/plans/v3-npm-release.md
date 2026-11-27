@@ -88,8 +88,10 @@ Evidence:
 
 - [x] **1.4.1** Add `main` to CI and Pages `on.push.branches` (keep `vanilla`/`master` if still used) - done 2026-11-27: both workflows now `branches: [main]`; `vanilla`/`master` dropped because the remote has neither
 - [x] **1.4.2** Align CONTRIBUTING / docs/releases merge-target wording with the real default branch - done 2026-11-27: `CONTRIBUTING.md` (branch step, mermaid `Merge to main`, merge-target bullet) and `docs/releases.md` (cadence paragraph); the stale `v3.0.0` mention in the releases history is removed (never published, tag deleted), and the static pages were regenerated
-- [ ] **1.4.3** Confirm a green CI run on the release commit (lint, build, types, size, coverage, test, `pnpm audit --prod`, pack dry-run)
-  - local equivalents 2026-11-27: `pnpm lint`, `pnpm build`, `pnpm types:check`, `pnpm check:size`, `pnpm test:coverage` (88.73% lines, threshold 65%), per-package + shared unit tests, `pnpm audit --prod`, `pnpm pack --dry-run` and `pnpm -r pack --dry-run` all pass; e2e chromium 24/24 pass, e2e webkit blocked locally by a missing browser build (`webkit-2336`) - still open until GitHub Actions runs on `main` after a push
+- [x] **1.4.3** Confirm a green CI run on the release commit (lint, build, types, size, coverage, test, `pnpm audit --prod`, pack dry-run) - done 2026-11-27: [run 46025016166](https://github.com/pixu1980/detector-js/actions/runs/46025016166) green on both matrix legs (`verify (22)`, `verify (24)`) for commit `8c45852`; Pages deploy [run 46025016330](https://github.com/pixu1980/detector-js/actions/runs/46025016330) green as well. Two latent failures surfaced on the first real run, both fixed here:
+  - the Node 18 leg died before any test (Playwright 1.62 requires Node 20+), so the matrix now covers the two maintained LTS lines **22 and 24**; the library's `engines: >=14` claim is unchanged because it describes consumers, not the test toolchain
+  - `test/helpers/browser-mock.cjs` and `test/smoke.js` replaced `global.WebAssembly` with a stub holding only `compile`; Node's undici lazily instantiates llhttp through `WebAssembly.instantiate` and rejected after the tests ended, so `node:test` failed the run (unhandledRejection) while every assertion passed. Both mocks now leave the real global alone
+  - local reproduction with the same Node versions: `pnpm test` 55/55 e2e+unit+smoke pass, `pnpm test:coverage` 87.9% (22) and 88.7% (24)
 
 ### 1.5 Install / approve-builds friction
 
