@@ -29,7 +29,7 @@
   </header>
 <main><h1>003: README statico, card flex senza shrink, HTML semantico e convenzione no-em-dash</h1>
 <ul>
-<li><strong>Date</strong>: 2026-08-26</li><li><strong>Status</strong>: accepted</li><li><strong>Tags</strong>: frontend, documentation, accessibility, git-hygiene, css</li><li><strong>Author</strong>: pix-galaxy-mcp</li></ul>
+<li><strong>Date</strong>: 2026-08-26</li><li><strong>Status</strong>: accepted</li><li><strong>Tags</strong>: frontend, documentation, accessibility, git-hygiene, css</li><li><strong>Author</strong>: Emiliano Pisu <a href="mailto:pisuemiliano.1980@gmail.com">pisuemiliano.1980@gmail.com</a></li></ul>
 <h2>Context</h2>
 <p>detector-js v2.0.11: il README era generato da pkg-2-readme.template.md tramite scripts/build-readme.mjs, che esegue solo sostituzioni di variabili semplici; i blocchi handlebars ({{#badges}}, {{#depDetails}}...) restavano quindi letterali nell&#39;output, con sezioni Documentation/Usage duplicate e link Codepen vuoto. La home page usava display:grid per le feature card e markup non semantico (div per coppie label/valore, span per chip, div per colonne footer). Inoltre em-dash <code>—</code> era diffuso in documentazione, commenti e messaggi di commit.</p>
 <h2>Decision</h2>

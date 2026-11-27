@@ -11,12 +11,12 @@ merged changes warrant one:
 
 The version is computed from conventional commits since the last tag
 (`scripts/release.mjs`), so contributors can plan around a simple rule:
-**merge to `vanilla`, and the next release picks it up with the correct
+**merge to `main`, and the next release picks it up with the correct
 SemVer bump automatically.**
 
 History confirms the on-demand pattern: release bursts follow development
-activity (for example several tags on 2023-05-29, then `v2.0.11` and `v3.0.0`
-in August 2026), with quiet periods in between.
+activity (for example several tags on 2023-05-29, then `v2.0.11` in August
+2026), with quiet periods in between.
 
 ## Process (maintainers)
 

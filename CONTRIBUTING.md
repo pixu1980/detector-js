@@ -55,7 +55,7 @@ pnpm exec playwright install chromium   # once, for e2e
 
 ## Pull requests
 
-1. Branch from `vanilla` (default working branch) or `master` (mirror of remote v2).
+1. Branch from `main` (the default branch).
 2. Keep PRs small; one logical change each.
 3. PR checklist: lint ✅, unit ✅, e2e ✅, privacy review ✅, changelog entry (if user-facing), ADR for breaking changes.
 
@@ -70,7 +70,7 @@ flowchart TD
     E -->|pending maintainer review| F[Open PR]
     F --> G[CI passes: lint + test + privacy]
     G --> H[Maintainer review & approve]
-    H --> I[Merge to vanilla]
+    H --> I[Merge to main]
     I --> J[Release notes & changelog]
 ```
 
@@ -78,7 +78,7 @@ flowchart TD
 - Good first issues are prioritized for new contributors
 - Bug reports go through triage → fix → test → PR pipeline
 - All PRs must pass CI (lint, unit, smoke, e2e, privacy contract)
-- Merge target is `vanilla` branch; release notes updated automatically
+- Merge target is `main`; release notes updated automatically
 
 See [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repository/managing-settings-for-your-repository/enabling-labels-for-your-repository) for label management.
 

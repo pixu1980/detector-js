@@ -58,13 +58,27 @@ pnpm exec playwright install chromium   # once, for e2e</code></pre><ul>
 <li>Unit tests: <code>node:test</code> per package (<code>packages/*/__tests__/*.test.js</code>).</li><li>Integration smoke: <code>test/smoke.js</code> - real UA table against built bundles.</li><li>E2E: <code>test/e2e/*.e2e.js</code> - real Chromium, real <code>navigator</code>, privacy (zero requests).</li></ul>
 <h2>Pull requests</h2>
 <ol>
-<li>Branch from <code>vanilla</code> (default working branch) or <code>master</code> (mirror of remote v2).</li><li>Keep PRs small; one logical change each.</li><li>PR checklist: lint ✅, unit ✅, e2e ✅, privacy review ✅, changelog entry (if user-facing), ADR for breaking changes.</li></ol>
+<li>Branch from <code>main</code> (the default branch).</li><li>Keep PRs small; one logical change each.</li><li>PR checklist: lint ✅, unit ✅, e2e ✅, privacy review ✅, changelog entry (if user-facing), ADR for breaking changes.</li></ol>
+<h2>Issue to merge pipeline</h2>
+<pre tabindex="0"><code class="language-mermaid">flowchart TD
+    A[Open issue] --> B{Label issue}
+    B -->|good first issue| C[Pick up & work]
+    B -->|bug report| D[Triage: verify, reproduce]
+    D --> E[Fix & test]
+    E -->|pending maintainer review| F[Open PR]
+    F --> G[CI passes: lint + test + privacy]
+    G --> H[Maintainer review & approve]
+    H --> I[Merge to main]
+    I --> J[Release notes & changelog]</code></pre><ul>
+<li>Issues are labeled on arrival (bug, enhancement, good first issue)</li><li>Good first issues are prioritized for new contributors</li><li>Bug reports go through triage → fix → test → PR pipeline</li><li>All PRs must pass CI (lint, unit, smoke, e2e, privacy contract)</li><li>Merge target is <code>main</code>; release notes updated automatically</li></ul>
+<p>See <a href="https://docs.github.com/en/repositories/managing-your-repository/managing-settings-for-your-repository/enabling-labels-for-your-repository">GitHub Docs</a> for label management.</p>
 <h2>Commit style</h2>
 <p>Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>chore:</code>, <code>test:</code>, <code>build:</code>, with <code>!</code> for breaking).</p>
 <h2>Releasing (maintainers)</h2>
 <p>See <a href="GOVERNANCE.html">GOVERNANCE</a>: semantic versioning, tagged release, <code>dist/</code> rebuilt and verified in CI before tagging. Current next major target: <strong>monorepo restructure</strong>.</p>
 <h2>License</h2>
 <p>By contributing you agree your contributions are licensed under the MIT License (see <a href="LICENSE">LICENSE</a>).</p>
+<p>No Contributor License Agreement (CLA) and no Developer Certificate of Origin (DCO) sign-off is required. Inbound contributions are accepted under the same MIT terms (inbound = outbound); no bot or CI check enforces signatures.</p>
 </main>
 
   <footer class="site">

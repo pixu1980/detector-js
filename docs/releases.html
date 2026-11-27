@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0b1020" />
+<title>Releases - DetectorJS</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html"><img class="logo" src="../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div class="links">
+          <a href="../index.html">Home</a>
+          <a href="../docs/getting-started.html">Docs</a>
+          <a href="../demo.html">Live demo</a>
+          <a href="../PRIVACY.html">Privacy</a>
+          <a href="https://github.com/pixu1980/detector-js" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+<main><h1>Releases</h1>
+<h2>Cadence</h2>
+<p>There is <strong>no fixed calendar schedule</strong>. Releases are cut <strong>on demand</strong> when
+merged changes warrant one:</p>
+<ul>
+<li>A breaking change (<code>!</code> in a conventional commit subject) triggers a <strong>major</strong>.</li><li>A <code>feat</code> triggers a <strong>minor</strong>.</li><li>Anything else (<code>fix</code>, <code>perf</code>, <code>docs</code>, <code>chore</code>, …) triggers a <strong>patch</strong>.</li></ul>
+<p>The version is computed from conventional commits since the last tag
+(<code>scripts/release.mjs</code>), so contributors can plan around a simple rule:
+<strong>merge to <code>main</code>, and the next release picks it up with the correct
+SemVer bump automatically.</strong></p>
+<p>History confirms the on-demand pattern: release bursts follow development
+activity (for example several tags on 2023-05-29, then <code>v2.0.11</code> in August
+2026), with quiet periods in between.</p>
+<h2>Process (maintainers)</h2>
+<ol>
+<li><code>pnpm release --dry-run</code> — preview the bump, changelog, and publish plan.</li><li><code>pnpm release</code> — bump (root + workspace packages in sync), changelog,
+rebuild <code>dist/</code>, full test suite, commit + tag (<code>vX.Y.Z</code>), <code>npm publish</code>.</li><li>Pushing a <code>v*</code> tag triggers the publish-check workflow (pack dry-run for
+every workspace package).</li></ol>
+<p>See <a href="../GOVERNANCE.html">GOVERNANCE</a> (<code>Releases &amp; versioning</code>) and
+<a href="../CONTRIBUTING.html">CONTRIBUTING</a> (<code>Releasing</code>) for the full rules.</p>
+<h2>Announcements</h2>
+<p>Every release is announced in two places:</p>
+<ul>
+<li><a href="https://github.com/pixu1980/detector-js/releases">GitHub Releases</a> —
+per-tag notes, the primary announcement channel. Watch the repository
+(Releases only) to get notified.</li><li><a href="../CHANGELOG.html">CHANGELOG</a> — full history in the repo.</li></ul>
+<p>There is no mailing list or separate announcement feed. If you need to plan
+around an upcoming release (for example a breaking major), open an issue and
+ask for the timing.</p>
+</main>
+
+  <footer class="site">
+    <div class="wrap cols">
+      <div>
+        <a class="brand" href="../index.html"><img class="logo" src="../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
+      </div>
+      <div>
+        <h3>Docs</h3>
+        <ul>
+          <li><a href="../docs/getting-started.html">Getting started</a></li>
+          <li><a href="../docs/api.html">API reference</a></li>
+          <li><a href="../docs/toolchain.html">Toolchain</a></li>
+          <li><a href="../docs/browser-support.html">Browser support</a></li>
+          <li><a href="../docs/migration.html">Migrate v1/v2 → v3</a></li>
+          <li><a href="../docs/roadmap.html">Roadmap</a></li>
+          <li><a href="../examples/devices/index.html">Device gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="../PRIVACY.html">Privacy</a></li>
+          <li><a href="../SECURITY.html">Security</a></li>
+          <li><a href="../CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="../docs/adr/README.html">ADR</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Packages</h3>
+        <ul>
+          <li><a href="../packages/detector/README.html">@detector-js/detector</a></li>
+          <li><a href="../packages/software/README.html">@detector-js/software</a></li>
+          <li><a href="../packages/core/README.html">@detector-js/core</a></li>
+          <li><a href="../packages/hardware/README.html">@detector-js/hardware</a></li>
+          <li><a href="../packages/feature/README.html">@detector-js/feature</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
