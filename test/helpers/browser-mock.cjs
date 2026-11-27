@@ -91,7 +91,11 @@ function install(overrides = {}) {
     WebGL2RenderingContext: fn, WebGLRenderingContext: fn,
     DeviceMotionEvent: fn, DeviceOrientationEvent: fn, MouseEvent: fn,
     Intl: { v8BreakIterator: fn }, CSS: {}, InstallTrigger: true,
-    StyleMedia: fn, Worker: fn, WebAssembly: { compile: () => {} },
+    // WebAssembly is deliberately NOT stubbed: Node's own WebAssembly already
+    // exposes `compile` (what the library probes), and replacing it breaks
+    // undici, which lazily instantiates its llhttp module through
+    // WebAssembly.instantiate and then rejects outside the test (unhandledRejection).
+    StyleMedia: fn, Worker: fn,
     PublicKeyCredential: fn, RTCPeerConnection: fn, WebSocket: fn,
     MediaRecorder: fn, Notification: fn, PaymentRequest: fn,
     BroadcastChannel: fn, OffscreenCanvas: fn, IntersectionObserver: fn,

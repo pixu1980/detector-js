@@ -77,7 +77,10 @@ Object.assign(global, {
   WebGL2RenderingContext: fn, WebGLRenderingContext: fn,
   DeviceMotionEvent: fn, DeviceOrientationEvent: fn, MouseEvent: fn,
   Intl: { v8BreakIterator: fn }, CSS: {}, InstallTrigger: true,
-  StyleMedia: fn, Worker: fn, WebAssembly: { compile: () => {} },
+  // WebAssembly is intentionally left alone: Node's global already exposes
+  // `compile` (what the library probes) and replacing it breaks undici, which
+  // lazily instantiates its llhttp module through WebAssembly.instantiate.
+  StyleMedia: fn, Worker: fn,
   PublicKeyCredential: fn, RTCPeerConnection: fn, WebSocket: fn,
   MediaRecorder: fn, Notification: fn, PaymentRequest: fn,
   BroadcastChannel: fn, OffscreenCanvas: fn, IntersectionObserver: fn,
