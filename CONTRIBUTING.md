@@ -47,6 +47,10 @@ docs/         governance, getting-started, API, privacy, security docs
 pnpm install
 ```
 
+Use **pnpm 12**, the major that writes the committed `pnpm-lock.yaml` and the one CI pins.
+CI installs with `pnpm install --frozen-lockfile`, so a dependency change means committing the
+updated lockfile in the same PR.
+
 No `pnpm approve-builds` step is required. `pnpm-workspace.yaml` allow-lists the only
 dependencies whose build scripts are trusted (`esbuild`, `playwright`, `@playwright/test`)
 and declares `core-js-pure` as ignored (its postinstall only prints a donation notice,
