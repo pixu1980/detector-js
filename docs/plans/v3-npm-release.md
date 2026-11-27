@@ -1,6 +1,6 @@
 # Plan: detector-js 3.0.0 npm release + post-3.0 backlog (vanillaJS)
 
-- **Date**: 2026-10-20
+- **Date**: 2026-10-20 - **Re-verified**: 2026-11-27 (all Phase A blockers re-checked against the repo, the registry and the tag list; none had been resolved in the meantime)
 - **Goal**: publish the vanillaJS monorepo as **detector-js@3.0.0** and synced **@detector-js/\*@3.0.0** on npm, then continue with the verified post-3.0 backlog
 - **Baseline verified**: `main` at `2.0.11`, npm latest `detector-js@2.0.11`, scoped packages on npm still `0.0.x`
 - **Source of truth**: this file only. Prior `docs/audits/*`, `docs/reviews/*`, and `docs/plans/oss.md` were removed after code verification. Product items below supersede the checklist framing in `docs/roadmap.md` for execution tracking.
@@ -45,9 +45,9 @@ Evidence:
 - `npm view detector-js version` → **2.0.11** (3.0.0 never landed on the registry)
 - `git describe --abbrev=0 --tags` on `HEAD` → `v2.0.11`, so release math is fine, but `git tag v3.0.0` will collide
 
-- [ ] **1.1.1** Confirm 3.0.0 is absent from npm (`npm view detector-js versions`)
-- [ ] **1.1.2** Delete orphan tag locally and on origin: `git tag -d v3.0.0` then `git push origin :refs/tags/v3.0.0`
-- [ ] **1.1.3** If a GitHub Release exists for that tag, delete it so the real 3.0.0 can be announced later
+- [x] **1.1.1** Confirm 3.0.0 is absent from npm (`npm view detector-js versions`) - verified 2026-11-27: latest is `2.0.11`, the version list has no `3.0.0`
+- [x] **1.1.2** Delete orphan tag locally and on origin: `git tag -d v3.0.0` then `git push origin :refs/tags/v3.0.0` - done 2026-11-27: local tag removed (was `5950eca`) and `[deleted] v3.0.0` pushed to origin; `git ls-remote --tags origin` no longer lists it
+- [x] **1.1.3** If a GitHub Release exists for that tag, delete it so the real 3.0.0 can be announced later - verified 2026-11-27: `gh release list` returns only `v2.0.3`, so there is nothing to delete
 
 ### 1.2 Type declarations missing from published tarballs
 
@@ -56,11 +56,12 @@ Evidence from `pnpm pack --dry-run` / `pnpm -r pack --dry-run`:
 - Root `files: ["dist"]` and `types: "./index.d.ts"` → tarball has **no** `index.d.ts`
 - Each `@detector-js/*` has `files: ["dist"]` and `types` / `exports.types` pointing at `./lib/*.d.ts` → tarball has **no** `lib/` and **no** `.d.ts`
 
-- [ ] **1.2.1** Ship types with the package. Prefer one of:
+- [x] **1.2.1** Ship types with the package. Prefer one of:
   - expand `files` to include `index.d.ts` (root) and `lib/**/*.d.ts` (scoped), **or**
   - emit `.d.ts` into `dist/` and point `types` / `exports.types` there
-- [ ] **1.2.2** Re-run pack dry-run and confirm `.d.ts` appear in every tarball
-- [ ] **1.2.3** Keep `pnpm types:check` green after the packaging change
+  - done 2026-11-27, first option: root `files: ["dist", "index.d.ts"]`; each `@detector-js/*` `files: ["dist", "lib/*.d.ts"]` (the 17 `.d.ts` are already tracked in git, so no build-order dependency for pack)
+- [x] **1.2.2** Re-run pack dry-run and confirm `.d.ts` appear in every tarball - verified 2026-11-27: root ships `index.d.ts` (+ 21 `dist/` files); `core` ships `lib/{asserts,core,cssFlagsClass,flagsClass}.d.ts`, `feature` 3, `hardware` 5, `software` 4, `detector` 1
+- [x] **1.2.3** Keep `pnpm types:check` green after the packaging change - `pnpm types:check` exit 0, `pnpm lint` exit 0, `pnpm -r test` exit 0 (2026-11-27)
 
 ### 1.3 Publish graph: root CJS/ESM + `workspace:*`
 
@@ -71,9 +72,10 @@ Evidence:
 - Browser IIFE bundles are self-contained (OK for CDN / `<script>`)
 - Scoped packages on npm are still **0.0.x** from the old TS era
 
-- [ ] **1.3.1** On publish, ensure pnpm rewrites `workspace:*` → concrete `3.0.0` (verify with packed `package.json` or a dry publish)
+- [x] **1.3.1** On publish, ensure pnpm rewrites `workspace:*` → concrete `3.0.0` (verify with packed `package.json` or a dry publish) - verified on the packed manifests 2026-11-27: `@detector-js/detector` tarball declares `@detector-js/{core,feature,hardware,software}: 2.0.11` (same mechanism yields `3.0.0` after the bump)
 - [ ] **1.3.2** Publish order: all `@detector-js/*` first, then root `detector-js` (already the order in `scripts/release.mjs`)
 - [ ] **1.3.3** Smoke-install from a temp dir: `npm i detector-js@3.0.0` and `npm i @detector-js/detector@3.0.0` and run a require/import of `Detector`
+  - partial 2026-11-27 (local tarballs): the five scoped tarballs install into a temp project, `tsc --strict` against the shipped `lib/*.d.ts` is clean, and `new Detector('ua', true, false)` runs under the mocked DOM from `test/smoke.js`. The root tarball cannot be smoke-installed before publish because its deps still resolve to unpublished `@detector-js/*@3.0.0`
 - [ ] **1.3.4** (Optional hardening) document that Node/bundler consumers of the root package need the scoped packages as transitive deps; CDN users use `detector.browser*.min.js` only
 
 ### 1.4 CI / Pages vs default branch `main`
