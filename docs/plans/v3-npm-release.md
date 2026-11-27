@@ -73,7 +73,7 @@ Evidence:
 - Scoped packages on npm are still **0.0.x** from the old TS era
 
 - [x] **1.3.1** On publish, ensure pnpm rewrites `workspace:*` → concrete `3.0.0` (verify with packed `package.json` or a dry publish) - verified on the packed manifests 2026-11-27: `@detector-js/detector` tarball declares `@detector-js/{core,feature,hardware,software}: 2.0.11` (same mechanism yields `3.0.0` after the bump)
-- [ ] **1.3.2** Publish order: all `@detector-js/*` first, then root `detector-js` (already the order in `scripts/release.mjs`)
+- [x] **1.3.2** Publish order: all `@detector-js/*` first, then root `detector-js` (already the order in `scripts/release.mjs`) - verified 2026-11-27: `pnpm -r publish --dry-run` targets exactly the five scoped packages (`core`, `feature`, `hardware`, `software`, `detector`) and never the workspace root, then `release.mjs` runs `pnpm publish` for `detector-js`; all six manifests carry `publishConfig.access: public`, so no scoped package hits a 402
 - [ ] **1.3.3** Smoke-install from a temp dir: `npm i detector-js@3.0.0` and `npm i @detector-js/detector@3.0.0` and run a require/import of `Detector`
   - partial 2026-11-27 (local tarballs): the five scoped tarballs install into a temp project, `tsc --strict` against the shipped `lib/*.d.ts` is clean, and `new Detector('ua', true, false)` runs under the mocked DOM from `test/smoke.js`. The root tarball cannot be smoke-installed before publish because its deps still resolve to unpublished `@detector-js/*@3.0.0`
 - [ ] **1.3.4** (Optional hardening) document that Node/bundler consumers of the root package need the scoped packages as transitive deps; CDN users use `detector.browser*.min.js` only
