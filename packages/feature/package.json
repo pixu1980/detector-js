@@ -36,7 +36,8 @@
     "test": "__tests__"
   },
   "files": [
-    "dist"
+    "dist",
+    "lib/*.d.ts"
   ],
   "dependencies": {
     "@detector-js/core": "workspace:*"

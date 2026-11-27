@@ -38,7 +38,8 @@
     "test": "__tests__"
   },
   "files": [
-    "dist"
+    "dist",
+    "lib/*.d.ts"
   ],
   "dependencies": {},
   "types": "./lib/core.d.ts",

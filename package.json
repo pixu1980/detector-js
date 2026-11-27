@@ -71,7 +71,8 @@
   "documentation": "https://detector.js.org/docs/getting-started.html",
   "todo": "https://github.com/pixu1980/detector-js#todo",
   "files": [
-    "dist"
+    "dist",
+    "index.d.ts"
   ],
   "workspaces": [
     "packages/*"
