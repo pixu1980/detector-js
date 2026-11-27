@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0b1020" />
+<title>005: Test on the maintained Node LTS lines, not on the library minimum - DetectorJS</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../site.css" />
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../../index.html"><img class="logo" src="../../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div class="links">
+          <a href="../../index.html">Home</a>
+          <a href="../../docs/getting-started.html">Docs</a>
+          <a href="../../demo.html">Live demo</a>
+          <a href="../../PRIVACY.html">Privacy</a>
+          <a href="https://github.com/pixu1980/detector-js" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+<main><h1>005: Test on the maintained Node LTS lines, not on the library minimum</h1>
+<ul>
+<li><strong>Date</strong>: 2026-11-27</li><li><strong>Status</strong>: accepted</li><li><strong>Tags</strong>: ci, node, support-matrix</li><li><strong>Author</strong>: Emiliano Pisu <a href="mailto:pisuemiliano.1980@gmail.com">pisuemiliano.1980@gmail.com</a></li></ul>
+<h2>Context</h2>
+<p>The CI matrix listed Node 18, 20 and 22, but the workflows listened on branches that no longer exist, so they had never run on main. On the first real run the Node 18 leg failed before executing a single test: Playwright 1.62 refuses to install on Node below 20. package.json still declares engines: &gt;=14, which describes what the published bundles can run on, not what the test toolchain supports.</p>
+<h2>Decision</h2>
+<p>Run CI on Node 22 and 24, the two maintained LTS lines, and keep the engines field unchanged because it is a consumer-facing claim about the dist bundles rather than a statement about the test toolchain. A Node line leaves the matrix when it reaches end of life, not when a dev dependency stops supporting it.</p>
+<h2>Consequences</h2>
+<p>Every commit is verified on both supported runtimes, and e2e runs everywhere. The cost is losing a signal for very old runtimes; the es2016 build target and the browser-support docs cover that ground instead.</p>
+<h2>What would end this</h2>
+<p>The library drops its engines: &gt;=14 claim, or Node.js changes its release cadence so that two LTS lines no longer cover the realistic consumer base.</p>
+<h2>Alternatives Considered</h2>
+<ol>
+<li>Keep Node 18 and skip the e2e step there: half the matrix would test a subset of the suite, and the runtime is end-of-life.</li><li>Test only the newest line: cheaper, but a regression that only shows on the older maintained LTS would reach users.</li><li>Raise engines to &gt;=20 to match the toolchain: that would drop consumers the bundles still work for, for no product reason.</li></ol>
+</main>
+
+  <footer class="site">
+    <div class="wrap cols">
+      <div>
+        <a class="brand" href="../../index.html"><img class="logo" src="../../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
+      </div>
+      <div>
+        <h3>Docs</h3>
+        <ul>
+          <li><a href="../../docs/getting-started.html">Getting started</a></li>
+          <li><a href="../../docs/api.html">API reference</a></li>
+          <li><a href="../../docs/toolchain.html">Toolchain</a></li>
+          <li><a href="../../docs/browser-support.html">Browser support</a></li>
+          <li><a href="../../docs/migration.html">Migrate v1/v2 → v3</a></li>
+          <li><a href="../../docs/roadmap.html">Roadmap</a></li>
+          <li><a href="../../examples/devices/index.html">Device gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="../../PRIVACY.html">Privacy</a></li>
+          <li><a href="../../SECURITY.html">Security</a></li>
+          <li><a href="../../CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="../../docs/adr/README.html">ADR</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Packages</h3>
+        <ul>
+          <li><a href="../../packages/detector/README.html">@detector-js/detector</a></li>
+          <li><a href="../../packages/software/README.html">@detector-js/software</a></li>
+          <li><a href="../../packages/core/README.html">@detector-js/core</a></li>
+          <li><a href="../../packages/hardware/README.html">@detector-js/hardware</a></li>
+          <li><a href="../../packages/feature/README.html">@detector-js/feature</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

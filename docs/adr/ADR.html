@@ -30,7 +30,7 @@
 <main><h1>Architecture Decision Records</h1>
 <p>Every decision this project has taken, newest first. The numbered files in
 this directory are the source of truth; this index is generated from them by
-<code>pix_tool_process_adr</code>, so editing it by hand is work the next call throws away.</p>
+<code>rule_tool_process_adr</code>, so editing it by hand is work the next call throws away.</p>
 <h2>Index</h2>
 <table>
 <thead>
@@ -43,6 +43,20 @@ this directory are the source of truth; this index is generated from them by
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="005-test-on-the-maintained-node-lts-lines-not-on-the-library-minimum.html">005</a></td>
+<td>Test on the maintained Node LTS lines, not on the library minimum</td>
+<td>2026-11-27</td>
+<td>accepted</td>
+<td>ci, node, support-matrix</td>
+</tr>
+<tr>
+<td><a href="004-commit-the-pnpm-lockfile-and-install-with-a-frozen-lockfile-in-ci.html">004</a></td>
+<td>Commit the pnpm lockfile and install with a frozen lockfile in CI</td>
+<td>2026-11-27</td>
+<td>accepted</td>
+<td>ci, supply-chain, pnpm, reproducibility</td>
+</tr>
+<tr>
 <td><a href="003-readme-statico-card-flex-senza-shrink-html-semantico-e-convenzione-no-em-dash.html">003</a></td>
 <td>README statico, card flex senza shrink, HTML semantico e convenzione no-em-dash</td>
 <td>2026-08-26</td>
@@ -76,6 +90,16 @@ file. Where a line stops short the rest is in the ADR.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="005-test-on-the-maintained-node-lts-lines-not-on-the-library-minimum.html">005</a></td>
+<td>Run CI on Node 22 and 24, the two maintained LTS lines, and keep the engines field unchanged because it is a consumer-facing claim about the dist bundles rather than a statement about the test toolchain.</td>
+<td>Every commit is verified on both supported runtimes, and e2e runs everywhere.</td>
+</tr>
+<tr>
+<td><a href="004-commit-the-pnpm-lockfile-and-install-with-a-frozen-lockfile-in-ci.html">004</a></td>
+<td>Track pnpm-lock.yaml in git, pin pnpm 12 (the major that writes it and understands the allowBuilds map used by the workspace config) in every workflow, and install with pnpm install --frozen-lockfile.</td>
+<td>Installs are reproducible and reviewable: a lockfile diff shows exactly which versions a change brings.</td>
+</tr>
+<tr>
 <td><a href="003-readme-statico-card-flex-senza-shrink-html-semantico-e-convenzione-no-em-dash.html">003</a></td>
 <td>Il template del README resta markdown statico senza blocchi handlebars non processati; le feature card della home page usano flex layout con flex-grow: 1 e flex-shrink: 0 (mai shrink); la home page adotta HTML semantico...</td>
 <td>Positivi: README pubblicato pulito, card che riempiono lo spazio senza collassare, pannello dati navigabile da screen reader, cronologia git coerente senza caratteri tipografici problematici.</td>
@@ -96,7 +120,7 @@ file. Where a line stops short the rest is in the ADR.</p>
 theme it carries, and the early ADRs that predate the tag field are listed last.</p>
 <h2>Operating rules</h2>
 <ul>
-<li>Record a structural decision with <code>pix_tool_process_adr</code>, when it is taken.</li><li>Never rewrite an accepted decision. Supersede it with a new one that says why.</li><li>Never edit this file. Edit the ADR and let the next call regenerate it.</li></ul>
+<li>Write an ADR with rule_tool_process_adr when the project ADR policy allows it (default: at handoff; mid-task only under full).</li><li>Never rewrite an accepted decision. Supersede it with a new one that says why.</li><li>Never edit this file. Edit the ADR and let the next call regenerate it.</li></ul>
 </main>
 
   <footer class="site">
