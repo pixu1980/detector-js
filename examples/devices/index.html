@@ -8,73 +8,14 @@
   <link rel="icon" href="../../favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
   <link rel="stylesheet" href="../../site.css" />
-  <style>
-    main { padding-top: 1.5rem; }
-    p.sub { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 1rem; }
-    p.sub code { color: var(--accent2); }
-
-    .own-ua { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.4rem; }
-    .own-ua input[type=text] {
-      flex: 1; min-width: 260px;
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      border-radius: 10px; padding: .55rem .9rem; font-size: var(--fs-sm);
-      font-family: var(--font-mono);
-    }
-    .own-ua .btn { padding: .55rem 1.2rem; }
-    .own-result { margin: 0 0 1.4rem; display: none; }
-    .own-result .kv { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
-    .own-result .kv b { color: var(--muted); font-weight: 600; }
-    .own-result .kv span { color: var(--text); }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: .9rem;
-    }
-    .dev {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: .95rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: .55rem;
-    }
-    .dev .head { display: flex; align-items: center; gap: .6rem; }
-    .dev .head .ico { font-size: 1.35rem; }
-    .dev .head h2 { margin: 0; font-size: var(--fs-md); font-weight: 800; }
-    .dev .head .cat {
-      margin-left: auto; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase;
-      letter-spacing: .05em; padding: .15rem .5rem; border-radius: 999px;
-      background: rgba(124, 92, 255, .14); color: #b7a6ff; border: 1px solid rgba(124, 92, 255, .35);
-      white-space: nowrap;
-    }
-    .dev .ua {
-      display: flex; gap: .4rem; align-items: flex-start;
-      font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted);
-      background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 8px;
-      padding: .45rem .55rem; word-break: break-all; line-height: 1.4;
-    }
-    .dev .ua button {
-      flex-shrink: 0; background: transparent; border: 1px solid var(--border); color: var(--muted);
-      border-radius: 6px; font-size: .65rem; padding: .1rem .4rem; cursor: pointer;
-    }
-    .dev .ua button:hover { color: var(--text); border-color: var(--accent2); }
-    .dev .rows { display: grid; grid-template-columns: auto 1fr; gap: .18rem .8rem; font-size: var(--fs-sm); }
-    .dev .rows .k { color: var(--muted); }
-    .dev .rows .v { font-weight: 650; }
-    .dev .rows .v.pill { justify-self: start; font-size: .66rem; font-weight: 800; padding: .08rem .5rem; border-radius: 999px; }
-    .v.pill.desktop { background: rgba(61,220,151,.14); color: var(--ok); }
-    .v.pill.smartphone, .v.pill.tablet { background: rgba(255,92,138,.14); color: var(--pink); }
-    .v.pill.tv, .v.pill.console, .v.pill.bot { background: rgba(124,92,255,.16); color: #b7a6ff; }
-  </style>
+  <link rel="stylesheet" href="../../examples/devices/devices.css" />
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="../../index.html"><img class="logo" src="../../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
-        <div class="links">
+<body data-page="gallery">
+  <header>
+    <div>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html"><img src="../../logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div>
           <a href="../../index.html">Home</a>
           <a href="../../docs/getting-started.html">Docs</a>
           <a href="../../demo.html">Live demo</a>
@@ -103,42 +44,52 @@
 
     <div class="gallery" id="gallery"></div>
 
-    <p class="sub" style="margin-top:1.4rem">
+    <p class="sub">
       → Back to <a href="../">all examples</a> · More in the <a href="../../docs/getting-started.html">getting started</a> guide.
     </p>
   </main>
 
-  <footer class="site">
-    <div class="wrap cols">
-      <div>
-        <a class="brand" href="../../index.html"><img class="logo" src="../../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+  <footer>
+    <div>
+      <section aria-label="Project">
+        <a href="../../index.html"><img src="../../logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
         <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
-      </div>
-      <div>
-        <h3>Docs</h3>
+        <p data-stamp>0 telemetry</p>
+      </section>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
         <ul>
           <li><a href="../../docs/getting-started.html">Getting started</a></li>
           <li><a href="../../docs/api.html">API reference</a></li>
           <li><a href="../../docs/toolchain.html">Toolchain</a></li>
+          <li><a href="../../docs/browser-support.html">Browser support</a></li>
+          <li><a href="../../docs/migration.html">Migrate v1/v2 → v3</a></li>
+          <li><a href="../../docs/roadmap.html">Roadmap</a></li>
+          <li><a href="../../examples/devices/index.html">Device gallery</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Project</h3>
+      </nav>
+      <nav aria-label="Project documents">
+        <h2>Project</h2>
         <ul>
           <li><a href="../../PRIVACY.html">Privacy</a></li>
           <li><a href="../../SECURITY.html">Security</a></li>
           <li><a href="../../CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="../../GOVERNANCE.html">Governance</a></li>
+          <li><a href="../../docs/adr/README.html">ADR</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Packages</h3>
+      </nav>
+      <nav aria-label="Packages">
+        <h2>Packages</h2>
         <ul>
           <li><a href="../../packages/detector/README.html">@detector-js/detector</a></li>
           <li><a href="../../packages/software/README.html">@detector-js/software</a></li>
           <li><a href="../../packages/core/README.html">@detector-js/core</a></li>
+          <li><a href="../../packages/hardware/README.html">@detector-js/hardware</a></li>
+          <li><a href="../../packages/feature/README.html">@detector-js/feature</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
+    <p><strong>Case closed</strong> every page is generated from the repository, no tracking of any kind</p>
   </footer>
 
   <script src="../../dist/detector.browser.min.js"></script>

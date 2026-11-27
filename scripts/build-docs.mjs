@@ -60,11 +60,11 @@ function layout() {
   return {
     header(rel) {
       return `
-  <header class="site">
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="${rel}index.html"><img class="logo" src="${rel}logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
-        <div class="links">
+  <header>
+    <div>
+      <nav aria-label="Main navigation">
+        <a href="${rel}index.html"><img src="${rel}logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div>
           <a href="${rel}index.html">Home</a>
           <a href="${rel}docs/getting-started.html">Docs</a>
           <a href="${rel}demo.html">Live demo</a>
@@ -77,14 +77,15 @@ function layout() {
     },
     footer(rel) {
       return `
-  <footer class="site">
-    <div class="wrap cols">
-      <div>
-        <a class="brand" href="${rel}index.html"><img class="logo" src="${rel}logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+  <footer>
+    <div>
+      <section aria-label="Project">
+        <a href="${rel}index.html"><img src="${rel}logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
         <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
-      </div>
-      <div>
-        <h3>Docs</h3>
+        <p data-stamp>0 telemetry</p>
+      </section>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
         <ul>
           <li><a href="${rel}docs/getting-started.html">Getting started</a></li>
           <li><a href="${rel}docs/api.html">API reference</a></li>
@@ -94,18 +95,19 @@ function layout() {
           <li><a href="${rel}docs/roadmap.html">Roadmap</a></li>
           <li><a href="${rel}examples/devices/index.html">Device gallery</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Project</h3>
+      </nav>
+      <nav aria-label="Project documents">
+        <h2>Project</h2>
         <ul>
           <li><a href="${rel}PRIVACY.html">Privacy</a></li>
           <li><a href="${rel}SECURITY.html">Security</a></li>
           <li><a href="${rel}CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="${rel}GOVERNANCE.html">Governance</a></li>
           <li><a href="${rel}docs/adr/README.html">ADR</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Packages</h3>
+      </nav>
+      <nav aria-label="Packages">
+        <h2>Packages</h2>
         <ul>
           <li><a href="${rel}packages/detector/README.html">@detector-js/detector</a></li>
           <li><a href="${rel}packages/software/README.html">@detector-js/software</a></li>
@@ -113,8 +115,9 @@ function layout() {
           <li><a href="${rel}packages/hardware/README.html">@detector-js/hardware</a></li>
           <li><a href="${rel}packages/feature/README.html">@detector-js/feature</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
+    <p><strong>Case closed</strong> every page is generated from the repository, no tracking of any kind</p>
   </footer>`;
     },
   };
@@ -131,14 +134,14 @@ function wrapHtml({ title, body, rel }) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#0b1020" />
+<meta name="theme-color" content="#070b09" />
 <title>${safeTitle}</title>
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="${rel}favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png" />
   <link rel="stylesheet" href="${rel}site.css" />
 </head>
-<body>
+<body data-page="doc">
 ${shared.header(rel)}
 <main>${body}</main>
 ${shared.footer(rel)}

@@ -1,0 +1,196 @@
+/* DetectorJS - device gallery page. Loaded after site.css, same noir palette.
+   Card markup is produced by the inline script, so its classes stay page-local. */
+
+main { padding-top: 1.5rem; }
+
+p.sub {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin: 0 0 1rem;
+}
+
+p.sub code { color: var(--accent2); }
+
+p.sub:last-of-type { margin-top: 1.4rem; }
+
+.own-ua {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+}
+
+.own-ua input[type="text"] {
+  flex: 1 1 16rem;
+  min-width: 0;
+  background: rgba(5, 8, 6, 0.8);
+  border: 1px solid var(--border);
+  border-left: 2px solid rgba(232, 180, 90, 0.45);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+}
+
+.own-ua .btn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.own-ua .btn-primary {
+  background: var(--accent);
+  color: #100c06;
+  font-weight: 700;
+}
+
+.own-ua .btn-primary:hover { background: var(--accent2); }
+
+.own-result {
+  margin: 0 0 1.4rem;
+  display: none;
+}
+
+.own-result .kv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: rgba(5, 8, 6, 0.7);
+  padding: 0.9rem 1rem;
+}
+
+.own-result .kv b {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.own-result .kv span { color: var(--accent); font-family: var(--font-mono); }
+
+/* grid: auto-fill tracks of at least 320px, so the cards flow without media queries */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.9rem;
+}
+
+.dev {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(232, 180, 90, 0.4);
+  border-radius: var(--radius);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dev .head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dev .head .ico { font-size: 1.35rem; }
+
+.dev .head h2 {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+.dev .head .cat {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(232, 180, 90, 0.35);
+  background: rgba(232, 180, 90, 0.1);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.dev .ua {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  background: rgba(5, 8, 6, 0.75);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.55rem;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.dev .ua button {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 2px;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.dev .ua button:hover {
+  color: var(--accent2);
+  border-color: var(--accent);
+}
+
+/* grid: two explicit columns, label and value, one row per measured property */
+.dev .rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.18rem 0.8rem;
+  font-size: var(--fs-sm);
+}
+
+.dev .rows .k {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--fs-xs);
+}
+
+.dev .rows .v {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.dev .rows .v.pill {
+  justify-self: start;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid currentColor;
+}
+
+.v.pill.desktop { color: var(--ok); }
+
+.v.pill.smartphone,
+.v.pill.tablet { color: #e88a6a; }
+
+.v.pill.tv,
+.v.pill.console,
+.v.pill.bot { color: var(--accent); }

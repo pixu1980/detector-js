@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#070b09" />
+<title>006: Night case file identity and class free selectors for the site - DetectorJS</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../site.css" />
+</head>
+<body data-page="doc">
+
+  <header>
+    <div>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html"><img src="../../logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div>
+          <a href="../../index.html">Home</a>
+          <a href="../../docs/getting-started.html">Docs</a>
+          <a href="../../demo.html">Live demo</a>
+          <a href="../../PRIVACY.html">Privacy</a>
+          <a href="https://github.com/pixu1980/detector-js" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+<main><h1>006: Night case file identity and class free selectors for the site</h1>
+<ul>
+<li><strong>Date</strong>: 2026-11-27</li><li><strong>Status</strong>: accepted</li><li><strong>Tags</strong>: frontend, css, design, accessibility</li><li><strong>Author</strong>: Emiliano Pisu <a href="mailto:pisuemiliano.1980@gmail.com">pisuemiliano.1980@gmail.com</a></li></ul>
+<h2>Context</h2>
+<p>The published site used a generic dark theme with violet and teal gradients, pill badges and large radii, so it looked like any other generated landing page. The footer was also broken. The global nav rule that sets the header height also matched the footer columns, so each column heading sat to the left of its list and every list overflowed the sixty pixel bar.</p>
+<h2>Decision</h2>
+<p>Give the site one identity called night case file. Bottle green dark ground, a single amber lamp accent, stamp red for seals, serif display headings, monospace labels, folder tabs and exhibit numbers. Element and attribute selectors only, with data attributes as component hooks and body data page for context. Flex first layout. Every chrome selector is scoped to its landmark so a footer column cannot inherit header geometry.</p>
+<h2>Consequences</h2>
+<p>One stylesheet vocabulary with no classes and no inline styles, and a footer that cannot inherit header height. axe stays clean with one h1 and unskipped headings on every page. The cost is that components now depend on data attributes, and the three hand written pages still duplicate the chrome.</p>
+<h2>What would end this</h2>
+<p>A component generator or CSS framework owns the tokens and the chrome, making the hand written attribute hooks redundant.</p>
+<h2>Alternatives Considered</h2>
+<ol>
+<li>Keep the existing dark theme and only fix the footer, which is fastest but leaves the identity generic. Use an aged paper archive look instead, equally distinctive but a full inversion of the dark pages. Keep component classes and only retheme colors, smaller diff but keeps the unscoped nav failure mode.</li></ol>
+</main>
+
+  <footer>
+    <div>
+      <section aria-label="Project">
+        <a href="../../index.html"><img src="../../logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
+        <p data-stamp>0 telemetry</p>
+      </section>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul>
+          <li><a href="../../docs/getting-started.html">Getting started</a></li>
+          <li><a href="../../docs/api.html">API reference</a></li>
+          <li><a href="../../docs/toolchain.html">Toolchain</a></li>
+          <li><a href="../../docs/browser-support.html">Browser support</a></li>
+          <li><a href="../../docs/migration.html">Migrate v1/v2 → v3</a></li>
+          <li><a href="../../docs/roadmap.html">Roadmap</a></li>
+          <li><a href="../../examples/devices/index.html">Device gallery</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project documents">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../../PRIVACY.html">Privacy</a></li>
+          <li><a href="../../SECURITY.html">Security</a></li>
+          <li><a href="../../CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="../../GOVERNANCE.html">Governance</a></li>
+          <li><a href="../../docs/adr/README.html">ADR</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Packages">
+        <h2>Packages</h2>
+        <ul>
+          <li><a href="../../packages/detector/README.html">@detector-js/detector</a></li>
+          <li><a href="../../packages/software/README.html">@detector-js/software</a></li>
+          <li><a href="../../packages/core/README.html">@detector-js/core</a></li>
+          <li><a href="../../packages/hardware/README.html">@detector-js/hardware</a></li>
+          <li><a href="../../packages/feature/README.html">@detector-js/feature</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p><strong>Case closed</strong> every page is generated from the repository, no tracking of any kind</p>
+  </footer>
+</body>
+</html>

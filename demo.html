@@ -8,122 +8,14 @@
   <link rel="icon" href="favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="site.css" />
-  <style>
-    main { padding-top: 1.5rem; }
-    .demo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-    @media (max-width: 1100px) { .demo-grid { grid-template-columns: 1fr; } }
-
-    /* ---------- left column: detection cards ---------- */
-    .panel h2 { font-size: var(--fs-md); margin: 0 0 .6rem; display: flex; align-items: center; gap: .5rem; }
-    .panel { margin-bottom: 1.25rem; }
-    /* sticky header of the Web APIs panel: same top offset as the raw panel */
-    .panel-head {
-      position: sticky;
-      top: calc(var(--header-h) + 1rem);
-      z-index: 5;
-      margin: -.4rem -.4rem .6rem;
-      padding: .4rem .4rem .6rem;
-      background: rgba(11, 16, 32, .88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .panel-head h2 { margin: 0; }
-    .panel-head .toolbar { margin-bottom: 0; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: .6rem;
-    }
-    .flag-card {
-      display: flex;
-      flex-direction: column;
-      gap: .3rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: .7rem .85rem;
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color .15s ease, transform .1s ease;
-    }
-    .flag-card .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem;
-    }
-    a.flag-card:hover, a.flag-card:focus-visible {
-      border-color: var(--accent2);
-      transform: translateY(-1px);
-      outline: none;
-    }
-    a.flag-card .name::after { content: " ↗"; color: var(--muted); font-size: .75rem; }
-    .flag-card .name { font-weight: 700; font-size: var(--fs-md); line-height: 1.25; }
-    .flag-card .state { font-size: .7rem; font-weight: 800; padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; }
-    .flag-card .state.on { background: rgba(61, 220, 151, .14); color: var(--ok); }
-    .flag-card .state.off { background: rgba(152, 162, 195, .12); color: var(--muted); }
-    .flag-card .state.value { background: rgba(0, 229, 199, .14); color: var(--accent2); }
-    .flag-card .desc { color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
-
-    .kv-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: .8rem 1rem;
-      margin-bottom: .5rem;
-      font-size: var(--fs-sm);
-    }
-    .kv-card .k { color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-size: var(--fs-xs); }
-    .kv-card .v { font-weight: 700; margin-top: .1rem; word-break: break-word; }
-
-    /* ---------- right column: current JSON dump ---------- */
-    .raw-panel {
-      position: sticky;               /* sticky on the container, not title/pre */
-      top: calc(var(--header-h) + 1rem);
-      z-index: 1;
-    }
-    .raw-title {
-      font-size: var(--fs-sm);
-      font-weight: 800;
-      letter-spacing: .02em;
-      line-height: 1.25;
-      margin: 0 0 .45rem;
-    }
-    pre {
-      background: #070b18;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      overflow: auto;
-      font-size: var(--fs-sm);
-      color: #d7dff7;
-      font-family: var(--font-mono);
-      margin: 0;
-      max-height: calc(100vh - var(--header-h) - 5rem);
-    }
-    p.sub { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 1rem; }
-    p.sub code { color: var(--accent2); }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 0 0 .7rem; }
-    .toolbar input[type=search] {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      border-radius: 999px; padding: .4rem .8rem; font-size: var(--fs-sm); min-width: 200px;
-    }
-    .toolbar label { display: flex; align-items: center; gap: .4rem; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; }
-    .toolbar .count { font-size: var(--fs-xs); color: var(--muted); margin-left: auto; }
-  </style>
+  <link rel="stylesheet" href="demo.css" />
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="index.html"><img class="logo" src="logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
-        <div class="links">
+<body data-page="demo">
+  <header>
+    <div>
+      <nav aria-label="Main navigation">
+        <a href="index.html"><img src="logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div>
           <a href="index.html">Home</a>
           <a href="docs/getting-started.html">Docs</a>
           <a href="demo.html">Live demo</a>
@@ -152,7 +44,7 @@
         </section>
         <section class="panel" id="panel-apis">
           <div class="panel-head">
-            <h2>⚡ Web APIs <span style="font-size:.8rem;color:var(--muted);font-weight:400">(↗ = MDN reference)</span></h2>
+            <h2>⚡ Web APIs <span>(↗ = MDN reference)</span></h2>
             <div class="toolbar">
               <label><input type="checkbox" id="only-supported" checked /> only supported</label>
               <input type="search" id="api-filter" aria-label="Filter APIs" placeholder="Filter APIs…" />
@@ -171,38 +63,47 @@
     </div>
   </main>
 
-  <footer class="site">
-    <div class="wrap cols">
-      <div>
-        <a class="brand" href="index.html"><img class="logo" src="logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+  <footer>
+    <div>
+      <section aria-label="Project">
+        <a href="index.html"><img src="logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
         <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
-      </div>
-      <div>
-        <h3>Docs</h3>
+        <p data-stamp>0 telemetry</p>
+      </section>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
         <ul>
           <li><a href="docs/getting-started.html">Getting started</a></li>
           <li><a href="docs/api.html">API reference</a></li>
           <li><a href="docs/toolchain.html">Toolchain</a></li>
           <li><a href="docs/browser-support.html">Browser support</a></li>
+          <li><a href="docs/migration.html">Migrate v1/v2 → v3</a></li>
+          <li><a href="docs/roadmap.html">Roadmap</a></li>
+          <li><a href="examples/devices/index.html">Device gallery</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Project</h3>
+      </nav>
+      <nav aria-label="Project documents">
+        <h2>Project</h2>
         <ul>
           <li><a href="PRIVACY.html">Privacy</a></li>
           <li><a href="SECURITY.html">Security</a></li>
           <li><a href="CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="GOVERNANCE.html">Governance</a></li>
+          <li><a href="docs/adr/README.html">ADR</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Packages</h3>
+      </nav>
+      <nav aria-label="Packages">
+        <h2>Packages</h2>
         <ul>
           <li><a href="packages/detector/README.html">@detector-js/detector</a></li>
           <li><a href="packages/software/README.html">@detector-js/software</a></li>
           <li><a href="packages/core/README.html">@detector-js/core</a></li>
+          <li><a href="packages/hardware/README.html">@detector-js/hardware</a></li>
+          <li><a href="packages/feature/README.html">@detector-js/feature</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
+    <p><strong>Case closed</strong> every page is generated from the repository, no tracking of any kind</p>
   </footer>
 
   <script src="dist/detector.browser.min.js"></script>

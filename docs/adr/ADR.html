@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#0b1020" />
+<meta name="theme-color" content="#070b09" />
 <title>Architecture Decision Records - DetectorJS</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../../favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
   <link rel="stylesheet" href="../../site.css" />
 </head>
-<body>
+<body data-page="doc">
 
-  <header class="site">
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="../../index.html"><img class="logo" src="../../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
-        <div class="links">
+  <header>
+    <div>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html"><img src="../../logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div>
           <a href="../../index.html">Home</a>
           <a href="../../docs/getting-started.html">Docs</a>
           <a href="../../demo.html">Live demo</a>
@@ -43,6 +43,13 @@ this directory are the source of truth; this index is generated from them by
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="006-night-case-file-identity-and-class-free-selectors-for-the-site.html">006</a></td>
+<td>Night case file identity and class free selectors for the site</td>
+<td>2026-11-27</td>
+<td>accepted</td>
+<td>frontend, css, design, accessibility</td>
+</tr>
+<tr>
 <td><a href="005-test-on-the-maintained-node-lts-lines-not-on-the-library-minimum.html">005</a></td>
 <td>Test on the maintained Node LTS lines, not on the library minimum</td>
 <td>2026-11-27</td>
@@ -90,6 +97,11 @@ file. Where a line stops short the rest is in the ADR.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="006-night-case-file-identity-and-class-free-selectors-for-the-site.html">006</a></td>
+<td>Give the site one identity called night case file.</td>
+<td>One stylesheet vocabulary with no classes and no inline styles, and a footer that cannot inherit header height. axe stays clean with one h1 and unskipped headings on every page.</td>
+</tr>
+<tr>
 <td><a href="005-test-on-the-maintained-node-lts-lines-not-on-the-library-minimum.html">005</a></td>
 <td>Run CI on Node 22 and 24, the two maintained LTS lines, and keep the engines field unchanged because it is a consumer-facing claim about the dist bundles rather than a statement about the test toolchain.</td>
 <td>Every commit is verified on both supported runtimes, and e2e runs everywhere.</td>
@@ -123,14 +135,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 <li>Write an ADR with rule_tool_process_adr when the project ADR policy allows it (default: at handoff; mid-task only under full).</li><li>Never rewrite an accepted decision. Supersede it with a new one that says why.</li><li>Never edit this file. Edit the ADR and let the next call regenerate it.</li></ul>
 </main>
 
-  <footer class="site">
-    <div class="wrap cols">
-      <div>
-        <a class="brand" href="../../index.html"><img class="logo" src="../../logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+  <footer>
+    <div>
+      <section aria-label="Project">
+        <a href="../../index.html"><img src="../../logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
         <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
-      </div>
-      <div>
-        <h3>Docs</h3>
+        <p data-stamp>0 telemetry</p>
+      </section>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
         <ul>
           <li><a href="../../docs/getting-started.html">Getting started</a></li>
           <li><a href="../../docs/api.html">API reference</a></li>
@@ -140,18 +153,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
           <li><a href="../../docs/roadmap.html">Roadmap</a></li>
           <li><a href="../../examples/devices/index.html">Device gallery</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Project</h3>
+      </nav>
+      <nav aria-label="Project documents">
+        <h2>Project</h2>
         <ul>
           <li><a href="../../PRIVACY.html">Privacy</a></li>
           <li><a href="../../SECURITY.html">Security</a></li>
           <li><a href="../../CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="../../GOVERNANCE.html">Governance</a></li>
           <li><a href="../../docs/adr/README.html">ADR</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>Packages</h3>
+      </nav>
+      <nav aria-label="Packages">
+        <h2>Packages</h2>
         <ul>
           <li><a href="../../packages/detector/README.html">@detector-js/detector</a></li>
           <li><a href="../../packages/software/README.html">@detector-js/software</a></li>
@@ -159,8 +173,9 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
           <li><a href="../../packages/hardware/README.html">@detector-js/hardware</a></li>
           <li><a href="../../packages/feature/README.html">@detector-js/feature</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
+    <p><strong>Case closed</strong> every page is generated from the repository, no tracking of any kind</p>
   </footer>
 </body>
 </html>

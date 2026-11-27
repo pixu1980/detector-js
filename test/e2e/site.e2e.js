@@ -38,7 +38,7 @@ test.describe('static site', () => {
   test('link labels carry no extension (PRIVACY, GOVERNANCE, …)', async ({ page }) => {
     await page.goto('/index.html');
     const privacyLabel = await page.evaluate(() => {
-      const a = document.querySelector('.privacy a[href$="PRIVACY.html"]');
+      const a = document.querySelector('#privacy a[href$="PRIVACY.html"]');
       return a ? a.textContent.trim() : null;
     });
     expect(privacyLabel).toBe('PRIVACY');
@@ -61,8 +61,8 @@ test.describe('static site', () => {
   test('landing page cards use flex layout: grow when needed, never shrink', async ({ page }) => {
     await page.goto('/index.html');
     const layout = await page.evaluate(() => {
-      const grid = document.querySelector('#features .grid');
-      const card = document.querySelector('#features .card');
+      const grid = document.querySelector('#features [data-cards]');
+      const card = document.querySelector('#features article');
       if (!grid || !card) return null;
       const gs = getComputedStyle(grid);
       const cs = getComputedStyle(card);
@@ -77,11 +77,11 @@ test.describe('static site', () => {
   test('landing page uses semantic HTML landmarks', async ({ page }) => {
     await page.goto('/index.html');
     const sem = await page.evaluate(() => {
-      const kv = document.querySelector('.kv');
-      const kvLabel = document.querySelector('.kv dt, .kv .label');
-      const cards = document.querySelectorAll('#features .card');
-      const chipList = document.querySelector('ul.integrations li.chip, ol.integrations li.chip');
-      const footerNavs = document.querySelectorAll('footer.site nav[aria-label]');
+      const kv = document.querySelector('dl[data-readout]');
+      const kvLabel = document.querySelector('[data-readout] dt');
+      const cards = document.querySelectorAll('#features article');
+      const chipList = document.querySelector('ul[data-chips] li');
+      const footerNavs = document.querySelectorAll('footer nav[aria-label]');
       return {
         kvTag: kv ? kv.tagName.toLowerCase() : null,
         kvLabelIsDt: !!kvLabel && kvLabel.tagName.toLowerCase() === 'dt',
@@ -108,23 +108,23 @@ test.describe('static site', () => {
     expect(page.url(), 'docs index redirects to getting-started').toContain('docs/getting-started.html');
   });
 
-  test('every page shares the same chrome (site.css, header.site, footer.site)', async ({ page }) => {
+  test('every page shares the same chrome (site.css, header, footer)', async ({ page }) => {
     for (const pathname of SITE_PAGES) {
       await page.goto(pathname);
       const info = await page.evaluate(() => {
         const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map((l) => l.getAttribute('href').split('/').pop());
-        const headerH = document.querySelector('header.site') ? getComputedStyle(document.querySelector('header.site nav')).height : null;
-        const cols = !!document.querySelector('footer.site .cols');
+        const headerH = document.querySelector('header nav') ? getComputedStyle(document.querySelector('header nav')).height : null;
+        const cols = document.querySelectorAll('footer nav[aria-label]').length >= 3;
         return { css, headerH, cols };
       });
       expect(info.css.includes('site.css'), `${pathname}: site.css`).toBe(true);
-      expect(info.headerH, `${pathname}: header height`).toBe('60px');
+      expect(info.headerH, `${pathname}: header height`).toBe('64px');
       expect(info.cols, `${pathname}: footer cols`).toBe(true);
       const mdHrefs = await page.evaluate(() => Array.from(document.querySelectorAll('a[href$=".md"]')).length);
       expect(mdHrefs, `${pathname}: no .md links`).toBe(0);
       // logo + favicon present on every page
       const brandLogo = await page.evaluate(() => {
-        const img = document.querySelector('a.brand img.logo, header.site img.logo');
+        const img = document.querySelector('header nav > a img');
         return img && img.getAttribute('src');
       });
       expect(brandLogo, `${pathname}: brand logo`).toBeTruthy();

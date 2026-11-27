@@ -5,71 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DetectorJS, zero-dependency privacy-first device &amp; browser detection</title>
   <meta name="description" content="DetectorJS is a zero-dependency, vanillaJS platform/environment detector. 1100+ Web API flags, 50+ browsers, everything runs locally: no tracking, no telemetry, no data leaves the page." />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#070b09" />
   <meta property="og:title" content="DetectorJS, zero-dependency privacy-first detection" />
   <meta property="og:description" content="1100+ Web API flags, 0 dependencies, 100% client-side. It detects your environment, and never shares it." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="site.css" />
-  <style>
-    /* page-specific components only - chrome/type live in site.css */
-    .hero { padding: clamp(3rem, 2rem + 6vw, 5.5rem) 0 clamp(2rem, 1.5rem + 2vw, 3rem); text-align: center; }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1.4rem; }
-    .badge { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(0, 229, 199, 0.1); color: var(--accent2); border: 1px solid rgba(0, 229, 199, 0.25); }
-    .badge.pink { background: rgba(255, 92, 138, 0.1); color: var(--pink); border-color: rgba(255, 92, 138, 0.25); }
-    .hero h1 { font-size: var(--fs-hero); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; margin: 0; border: none; padding: 0; }
-    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero p.tag { max-width: 640px; margin: 1.2rem auto 0; color: var(--muted); font-size: var(--fs-md); }
-    .cta { display: flex; gap: 0.9rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 0.6rem 1.3rem; border-radius: 999px; font-weight: 700; font-size: var(--fs-sm); text-decoration: none; border: none; cursor: pointer; }
-    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--pink)); color: #fff; box-shadow: 0 8px 30px rgba(124, 92, 255, 0.35); }
-    .btn-ghost { color: var(--text); border: 1px solid var(--border); background: transparent; }
-    .trust { margin-top: 2rem; font-size: var(--fs-sm); color: var(--muted); }
-    .trust b { color: var(--ok); }
-    .live { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; margin: 3rem 0; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
-    .live h2 { font-size: var(--fs-md); margin: 0 0 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .live p.sub { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 1rem; }
-    .live p.sub code { color: var(--accent2); }
-    .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
-    .kv .k { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.8rem; }
-    .kv .k .label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .kv .k .value { font-weight: 700; font-size: var(--fs-sm); margin: 0.15rem 0 0; word-break: break-word; }
-    main { padding-top: 1.5rem; max-width: none; padding-inline: 0; }
-    pre.code { margin: 2rem 0 0; background: #070b18; border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.3rem; overflow: auto; font-size: var(--fs-sm); line-height: 1.55; font-family: var(--font-mono); }
-    pre.code .cm { color: #8a9bd8; }
-    pre.code .k { color: var(--accent2); }
-    pre.code .f { color: #ffd479; }
-    .grid { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.5rem 0; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem; flex-grow: 1; flex-shrink: 0; flex-basis: 300px; }
-    .card h3 { font-size: var(--fs-md); margin: 0 0 0.5rem; }
-    .card h3 span { margin-right: 0.5rem; }
-    .card ul { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: var(--fs-sm); }
-    .card ul li { padding: 0.22rem 0; }
-    .card ul li::before { content: "✓  "; color: var(--ok); font-weight: 700; }
-    section h2.sec { font-size: var(--fs-xl); font-weight: 900; letter-spacing: -0.02em; margin: 4rem 0 0.6rem; }
-    section p.sec-sub { color: var(--muted); max-width: 720px; margin-bottom: 1rem; }
-    .privacy { border: 1px solid rgba(0, 229, 199, 0.35); background: linear-gradient(180deg, rgba(0, 229, 199, 0.08), transparent); border-radius: var(--radius); padding: 1.8rem; margin: 1rem 0 2.5rem; }
-    .privacy h3 { color: var(--ok); font-size: var(--fs-md); margin: 0 0 0.6rem; }
-    .privacy .big { font-size: var(--fs-md); font-weight: 700; margin: 0.4rem 0; }
-    .privacy p, .privacy li { color: var(--muted); font-size: var(--fs-sm); }
-    .privacy ul { margin: 0.6rem 0 0.9rem 1.1rem; padding: 0; }
-    .privacy code { color: var(--accent2); }
-    .privacy a { color: var(--accent2); }
-    .integrations { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-    .chip { display: flex; align-items: center; gap: 0.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 0.5rem 1rem; font-size: var(--fs-sm); font-weight: 600; }
-    .chip .ico { font-size: var(--fs-md); }
-  </style>
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
+<body data-page="home">
+  <header>
+    <div>
       <nav aria-label="Main navigation">
-        <a class="brand" href="index.html"><img class="logo" src="logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
-        <div class="links">
-          <a href="index.html">Home</a>
+        <a href="index.html"><img src="logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+        <div>
+          <a href="index.html" aria-current="page">Home</a>
           <a href="docs/getting-started.html">Docs</a>
           <a href="demo.html">Live demo</a>
           <a href="PRIVACY.html">Privacy</a>
@@ -80,112 +30,115 @@
   </header>
 
   <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="badges">
-        <span class="badge">0 dependencies</span>
-        <span class="badge pink">100% local</span>
-        <span class="badge">1100+ Web API flags</span>
-        <span class="badge pink"><span id="sz-min">–</span> KB min · <span id="sz-gz">–</span> gz · <span id="sz-br">–</span> br</span>
-        <span class="badge">vanillaJS · ES2016</span>
-        <span class="badge">MIT</span>
-      </div>
+    <section data-hero>
+      <p data-file>Case file <strong>№ 2.0.11</strong> · exhibit A · open</p>
       <h1>Know the environment.<br /><em>Nothing leaves the page.</em></h1>
-      <p class="tag">
+      <p>
         DetectorJS identifies browser, engine, OS, CPU, GPU, platform and 1100+ Web APIs,
-        with <b>zero dependencies</b> and <b>zero telemetry</b>. No servers. No cookies. No tracking.
+        with <b>zero dependencies</b> and <b>zero telemetry</b>. No servers, no cookies, no tracking.
       </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#live">Try it right now ↓</a>
-        <a class="btn btn-ghost" href="https://github.com/pixu1980/detector-js" target="_blank" rel="noopener">★ Star on GitHub</a>
+      <ul data-tags>
+        <li>0 dependencies</li>
+        <li>100% local</li>
+        <li>1100+ Web API flags</li>
+        <li><span id="sz-min">–</span> KB min · <span id="sz-gz">–</span> gz · <span id="sz-br">–</span> br</li>
+        <li>vanillaJS · ES2016</li>
+        <li>MIT</li>
+      </ul>
+      <div data-actions>
+        <a data-action="primary" href="#live">Open the readout ↓</a>
+        <a data-action="ghost" href="https://github.com/pixu1980/detector-js" target="_blank" rel="noopener">★ Star on GitHub</a>
       </div>
-      <p class="trust"><b>Privacy by design:</b> DetectorJS collects nothing and sends nothing. The output stays in the hands of whoever runs it.</p>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <section class="live" id="live">
-      <h2><span class="dot"></span> Your environment, detected in your browser</h2>
-      <p class="sub">Run by <code>new Detector()</code> below, the script tag above is the only asset on this page.</p>
-      <dl class="kv" id="kv">
-        <div class="k"><dt class="label">Browser</dt><dd class="value" id="v-browser">…</dd></div>
-        <div class="k"><dt class="label">Version</dt><dd class="value" id="v-version">…</dd></div>
-        <div class="k"><dt class="label">OS</dt><dd class="value" id="v-os">…</dd></div>
-        <div class="k"><dt class="label">OS version / name</dt><dd class="value" id="v-osver">…</dd></div>
-        <div class="k"><dt class="label">Platform</dt><dd class="value" id="v-platform">…</dd></div>
-        <div class="k"><dt class="label">Engine</dt><dd class="value" id="v-engine">…</dd></div>
-        <div class="k"><dt class="label">CPU</dt><dd class="value" id="v-cpu">…</dd></div>
-        <div class="k"><dt class="label">GPU</dt><dd class="value" id="v-gpu">…</dd></div>
-        <div class="k"><dt class="label">Capability flags</dt><dd class="value" id="v-feat">…</dd></div>
-      </dl>
-      <pre class="code"><span class="cm">// the entire live panel above is this:</span>
-<span class="k">const</span> <span class="f">detector</span> = <span class="f">new</span> <span class="f">Detector</span>();
-<span class="f">detector</span>.toFlags(); <span class="cm">// { browser, engine, os, cpu, gpu, feature: { 1100+ flags } }</span></pre>
+      <p data-trust><b>Privacy by design:</b> DetectorJS collects nothing and sends nothing. The output stays in the hands of whoever runs it.</p>
     </section>
-  </div>
 
-  <div class="wrap">
+    <section id="live" data-evidence>
+      <h2><span data-live aria-hidden="true"></span>Your environment, detected in your browser</h2>
+      <p>Run by <code>new Detector()</code> below; the script tag is the only asset this page loads.</p>
+      <dl data-readout id="kv">
+        <div><dt>Browser</dt><dd id="v-browser">…</dd></div>
+        <div><dt>Version</dt><dd id="v-version">…</dd></div>
+        <div><dt>OS</dt><dd id="v-os">…</dd></div>
+        <div><dt>OS version / name</dt><dd id="v-osver">…</dd></div>
+        <div><dt>Platform</dt><dd id="v-platform">…</dd></div>
+        <div><dt>Engine</dt><dd id="v-engine">…</dd></div>
+        <div><dt>CPU</dt><dd id="v-cpu">…</dd></div>
+        <div><dt>GPU</dt><dd id="v-gpu">…</dd></div>
+        <div><dt>Capability flags</dt><dd id="v-feat">…</dd></div>
+      </dl>
+      <pre><i>// the entire readout above is this:</i>
+<b>const</b> detector = <b>new</b> <b>Detector</b>();
+detector.toFlags(); <i>// { browser, engine, os, cpu, gpu, feature: { 1100+ flags } }</i></pre>
+    </section>
+
     <section id="features">
-      <h2 class="sec">One tiny library. Every corner of the environment.</h2>
-      <p class="sec-sub">DetectorJS runs a curated suite of UA parsing and API probes, wrapped in a simple class. No build step required.</p>
-      <div class="grid">
-        <article class="card">
-          <h3><span>🌐</span>Software</h3>
-          <ul>
-            <li>60+ browsers, incl. modern: DuckDuckGo, Kiwi, TikTok, Facebook, Line, Huawei</li>
-            <li>Layout engines &amp; webviews: Blink, Gecko, WebKit, Trident, EdgeHTML…</li>
-            <li>OS + version names: Windows, macOS (Tempo → Sequoia), iOS, Android, Linux…</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3><span>🖥️</span>Hardware</h3>
-          <ul>
-            <li>CPU vendor, architecture, cores</li>
-            <li>GPU vendor / model / renderer (via WebGL)</li>
-            <li>Platform: desktop / smartphone / tablet / tv / console / bot</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3><span>⚡</span>Modern WebAPIs</h3>
-          <ul>
-            <li>WebGPU, WebGL2, WebAssembly, WebAuthn</li>
-            <li>Wake Lock, Web Share, Web Locks, WebXR, WebRTC</li>
-            <li>+30 more: Clipboard, IndexedDB, NFC, USB, BroadcastChannel…</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3><span>📦</span>Tiny build</h3>
-          <ul>
-            <li>Minified raw: <b id="sz-min2">–</b> KB</li>
-            <li>gzip: <b id="sz-gz2">–</b> KB · brotli: <b id="sz-br2">–</b> KB</li>
-            <li>Version v2.0.11 · zero dependencies</li>
-          </ul>
-        </article>
-      </div>
-      <ul class="integrations" id="integrate">
-        <li class="chip"><span class="ico">📦</span>npm install detector-js</li>
-        <li class="chip"><span class="ico">🚀</span>import { Detector } from 'detector-js'</li>
-        <li class="chip"><span class="ico">🧩</span>const { Detector } = require('detector-js')</li>
-        <li class="chip"><span class="ico">🌍</span>&lt;script src="https://cdn.jsdelivr.net/npm/detector-js@2.0.11/detector.browser.min.js"&gt; → new Detector()</li>
-        <li class="chip"><span class="ico">🕸️</span>Works with every bundler (Webpack, Vite, esbuild, Rollup)</li>
-        <li class="chip"><span class="ico">📜</span>TypeScript types included</li>
+      <h2>One tiny library. Every corner of the environment.</h2>
+      <p>DetectorJS runs a curated suite of UA parsing and API probes, wrapped in a simple class. No build step required.</p>
+      <ul data-cards>
+        <li>
+          <article data-card>
+            <h3><span aria-hidden="true">🌐</span>Software</h3>
+            <ul>
+              <li>60+ browsers, incl. modern: DuckDuckGo, Kiwi, TikTok, Facebook, Line, Huawei</li>
+              <li>Layout engines &amp; webviews: Blink, Gecko, WebKit, Trident, EdgeHTML…</li>
+              <li>OS + version names: Windows, macOS (Tempo → Sequoia), iOS, Android, Linux…</li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <article data-card>
+            <h3><span aria-hidden="true">🖥️</span>Hardware</h3>
+            <ul>
+              <li>CPU vendor, architecture, cores</li>
+              <li>GPU vendor / model / renderer (via WebGL)</li>
+              <li>Platform: desktop / smartphone / tablet / tv / console / bot</li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <article data-card>
+            <h3><span aria-hidden="true">⚡</span>Modern WebAPIs</h3>
+            <ul>
+              <li>WebGPU, WebGL2, WebAssembly, WebAuthn</li>
+              <li>Wake Lock, Web Share, Web Locks, WebXR, WebRTC</li>
+              <li>+30 more: Clipboard, IndexedDB, NFC, USB, BroadcastChannel…</li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <article data-card>
+            <h3><span aria-hidden="true">📦</span>Tiny build</h3>
+            <ul>
+              <li>Minified raw: <b id="sz-min2">–</b> KB</li>
+              <li>gzip: <b id="sz-gz2">–</b> KB · brotli: <b id="sz-br2">–</b> KB</li>
+              <li>Version v2.0.11 · zero dependencies</li>
+            </ul>
+          </article>
+        </li>
+      </ul>
+      <ul data-chips id="integrate">
+        <li><span aria-hidden="true">📦</span>npm install detector-js</li>
+        <li><span aria-hidden="true">🚀</span>import { Detector } from 'detector-js'</li>
+        <li><span aria-hidden="true">🧩</span>const { Detector } = require('detector-js')</li>
+        <li><span aria-hidden="true">🌍</span>&lt;script src="https://cdn.jsdelivr.net/npm/detector-js@2.0.11/detector.browser.min.js"&gt; → new Detector()</li>
+        <li><span aria-hidden="true">🕸️</span>Works with every bundler (Webpack, Vite, esbuild, Rollup)</li>
+        <li><span aria-hidden="true">📜</span>TypeScript types included</li>
       </ul>
     </section>
-  </div>
 
-  <div class="wrap">
     <section id="privacy">
-      <h2 class="sec">Privacy &amp; legality</h2>
-      <p class="sec-sub">Because fingerprint-grade attributes can be personal data, we take this seriously, and we think you should too.</p>
-      <div class="privacy">
-        <h3>🔒 DetectorJS never registers, never transmits, never stores anything.</h3>
-        <p class="big">100% client-side. Zero network calls, zero cookies, zero analytics, zero third-party requests.</p>
+      <h2>Privacy &amp; legality</h2>
+      <p>Because fingerprint-grade attributes can be personal data, we take this seriously, and we think you should too.</p>
+      <div data-sealed>
+        <p data-stamp>Sealed · no network</p>
+        <h3>DetectorJS never registers, never transmits, never stores anything.</h3>
+        <p><strong>100% client-side.</strong> Zero network calls, zero cookies, zero analytics, zero third-party requests.</p>
         <p>
           The attributes DetectorJS computes <b>stay in the memory of the code that runs it</b>, yours if you run the demo,
           or your users&rsquo;, if you embed it. Only <b>you</b> decide what to do with the output. There is no backend, no
           account, no telemetry endpoint, not even a tracking pixel, so this page makes zero network requests.
         </p>
-        <p style="margin-top:0.6rem;">However, if you use these attributes about your users you carry responsibilities:</p>
+        <p>However, if you use these attributes about your users you carry responsibilities:</p>
         <ul>
           <li><b>GDPR (EU) 2016/679</b> - device identifiers and environment fingerprints can be <i>personal data</i> (Art. 4(1); Recitals 26, 30): handle them under a lawful basis, purpose limitation, data minimisation, storage limitation, transparency (privacy policy) and appropriate security (Art. 5, 25, 32).</li>
           <li><b>ePrivacy Directive 2002/58/EC</b>, Art. 5(3) - storing/accessing info on &ldquo;user equipment&rdquo; (the essence of fingerprinting) generally requires informed consent; national implementations apply.</li>
@@ -193,21 +146,20 @@
           <li><b>US / international</b> - CCPA/CPRA (California), other U.S. state privacy laws, FTC Section 5 expectations on truthful disclosures; Canada PIPEDA, Brazil LGPD, etc. when applicable to your audience.</li>
           <li><b>Academic background</b> - &ldquo;How Unique Is Your Web Browser?&rdquo; (Eckersley, 2010, EFF) showed ~94% of browsers are uniquely identifiable by fingerprints, and &ldquo;Cookieless Monster&rdquo; (Acar et al., 2013) demonstrated the privacy risks, so the best practice is to avoid persistence &amp; linkage, which is exactly what this library does by design.</li>
         </ul>
-        <p class="big" style="margin-top:0.4rem;">→ Read the full <a href="PRIVACY.html">PRIVACY</a> for the complete legal walkthrough, checklists and references.</p>
+        <p><strong>→ Read the full <a href="PRIVACY.html">PRIVACY</a> for the complete legal walkthrough, checklists and references.</strong></p>
       </div>
     </section>
-  </div>
-
   </main>
 
-  <footer class="site">
-    <div class="wrap cols">
-      <div>
-        <a class="brand" href="index.html"><img class="logo" src="logo.svg" width="24" height="24" alt="" aria-hidden="true" />Detector<span>JS</span></a>
+  <footer>
+    <div>
+      <section aria-label="Project">
+        <a href="index.html"><img src="logo.svg" width="26" height="26" alt="" aria-hidden="true" />Detector<span>JS</span></a>
         <p>Zero-dependency platform/environment detector.<br />VanillaJS · monorepo · MIT License.</p>
-      </div>
-      <nav aria-label="Documentation" class="col">
-        <h3>Docs</h3>
+        <p data-stamp>0 telemetry</p>
+      </section>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
         <ul>
           <li><a href="docs/getting-started.html">Getting started</a></li>
           <li><a href="docs/api.html">API reference</a></li>
@@ -218,17 +170,18 @@
           <li><a href="examples/devices/index.html">Device gallery</a></li>
         </ul>
       </nav>
-      <nav aria-label="Project" class="col">
-        <h3>Project</h3>
+      <nav aria-label="Project documents">
+        <h2>Project</h2>
         <ul>
           <li><a href="PRIVACY.html">Privacy</a></li>
           <li><a href="SECURITY.html">Security</a></li>
           <li><a href="CONTRIBUTING.html">Contributing</a></li>
+          <li><a href="GOVERNANCE.html">Governance</a></li>
           <li><a href="LICENSE">License</a></li>
         </ul>
       </nav>
-      <nav aria-label="Packages" class="col">
-        <h3>Packages</h3>
+      <nav aria-label="Packages">
+        <h2>Packages</h2>
         <ul>
           <li><a href="packages/detector/README.html">@detector-js/detector</a></li>
           <li><a href="packages/software/README.html">@detector-js/software</a></li>
@@ -238,6 +191,7 @@
         </ul>
       </nav>
     </div>
+    <p><strong>Case closed</strong> every page is generated from the repository, no tracking of any kind</p>
   </footer>
 
   <script src="dist/detector.browser.min.js"></script>
@@ -252,13 +206,13 @@
 
       var set = function (id, value) { document.getElementById(id).textContent = value; };
       set('v-browser', browser.name || 'n/a');
-    set('v-version', browser.version || 'n/a');
-    set('v-os', os && os.name ? os.name : 'n/a');
-    set('v-osver', (os && os.version ? os.version : '') + (os && os.versionName && os.versionName !== 'n/a' ? ' · ' + os.versionName : ''));
-    set('v-platform', detector.platform || 'n/a');
-    set('v-engine', flags.engine && flags.engine.name ? flags.engine.name : 'n/a');
-    set('v-cpu', flags.cpu && flags.cpu.vendor ? flags.cpu.vendor : 'n/a');
-    set('v-gpu', flags.gpu && flags.gpu.vendor && flags.gpu.vendor !== 'n/a' ? flags.gpu.vendor : 'n/a');
+      set('v-version', browser.version || 'n/a');
+      set('v-os', os && os.name ? os.name : 'n/a');
+      set('v-osver', (os && os.version ? os.version : '') + (os && os.versionName && os.versionName !== 'n/a' ? ' · ' + os.versionName : ''));
+      set('v-platform', detector.platform || 'n/a');
+      set('v-engine', flags.engine && flags.engine.name ? flags.engine.name : 'n/a');
+      set('v-cpu', flags.cpu && flags.cpu.vendor ? flags.cpu.vendor : 'n/a');
+      set('v-gpu', flags.gpu && flags.gpu.vendor && flags.gpu.vendor !== 'n/a' ? flags.gpu.vendor : 'n/a');
       set('v-feat', Object.keys(detector.feature || {}).length + ' (webGPU: ' + !!detector.feature.webGPU + ' · webAuthn: ' + !!detector.feature.webAuthn + ' · wakeLock: ' + !!detector.feature.wakeLock + ')');
     }
 
@@ -268,7 +222,7 @@
     detector.upgrade().then(render);
   </script>
   <script>
-    // fill the build-size badges/card from dist/sizes.json (min bytes · gzip · brotli)
+    // fill the build-size tags/card from dist/sizes.json (min bytes · gzip · brotli)
     (async () => {
       try {
         const s = await (await fetch('dist/sizes.json')).json();
