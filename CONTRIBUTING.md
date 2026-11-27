@@ -41,6 +41,19 @@ docs/         governance, getting-started, API, privacy, security docs
 - **WebAPI flag:** add a `get*()` method + constructor assignment in `packages/feature/lib/feature.js`, follow alphabetical placement, and add a unit-test assertion. Verify support with MDN Browser Compatibility Data before merging.
 - **Values:** add read-only getters (like `pixelRatio`, `deviceMemory`, `touchPoints`).
 
+## Install
+
+```sh
+pnpm install
+```
+
+No `pnpm approve-builds` step is required. `pnpm-workspace.yaml` allow-lists the only
+dependencies whose build scripts are trusted (`esbuild`, `playwright`, `@playwright/test`)
+and declares `core-js-pure` as ignored (its postinstall only prints a donation notice,
+which is why it used to surface as `ERR_PNPM_IGNORED_BUILDS` on every run). A dependency
+that needs a build script is declared there in the same PR that introduces it, never
+approved locally.
+
 ## Testing
 
 ```sh

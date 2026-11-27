@@ -51,6 +51,13 @@ docs/         governance, getting-started, API, privacy, security docs</code></p
 <h2>Adding a new detection</h2>
 <ul>
 <li><strong>Browser/Engine/OS:</strong> add a getter in <code>packages/software/lib/*.js</code> following the <code>Asserts.one/all([...])</code> + <code>_reTest</code> pattern, with a UA-based sanity check in the unit tests table.</li><li><strong>WebAPI flag:</strong> add a <code>get*()</code> method + constructor assignment in <code>packages/feature/lib/feature.js</code>, follow alphabetical placement, and add a unit-test assertion. Verify support with MDN Browser Compatibility Data before merging.</li><li><strong>Values:</strong> add read-only getters (like <code>pixelRatio</code>, <code>deviceMemory</code>, <code>touchPoints</code>).</li></ul>
+<h2>Install</h2>
+<pre tabindex="0"><code class="language-sh">pnpm install</code></pre><p>No <code>pnpm approve-builds</code> step is required. <code>pnpm-workspace.yaml</code> allow-lists the only
+dependencies whose build scripts are trusted (<code>esbuild</code>, <code>playwright</code>, <code>@playwright/test</code>)
+and declares <code>core-js-pure</code> as ignored (its postinstall only prints a donation notice,
+which is why it used to surface as <code>ERR_PNPM_IGNORED_BUILDS</code> on every run). A dependency
+that needs a build script is declared there in the same PR that introduces it, never
+approved locally.</p>
 <h2>Testing</h2>
 <pre tabindex="0"><code class="language-sh">pnpm test                       # everything
 pnpm --filter @detector-js/core test

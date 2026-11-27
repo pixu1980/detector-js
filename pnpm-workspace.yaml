@@ -5,6 +5,10 @@ allowBuilds:
   esbuild: true
   playwright: true
   '@playwright/test': true
+  # core-js-pure (aria-query -> @babel/runtime-corejs3 -> core-js-pure) only runs a
+  # donation-notice postinstall wrapped in try/catch. Denying it explicitly keeps
+  # `pnpm install` silent instead of failing with ERR_PNPM_IGNORED_BUILDS.
+  core-js-pure: false
 
 onlyBuiltDependencies:
   - esbuild
